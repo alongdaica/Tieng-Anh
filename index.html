@@ -4,31 +4,45 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Top Notch 2 — Luyện 4 Kỹ Năng Tiếng Anh</title>
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
   <div class="app-shell">
+    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">TN2</div>
+        <div class="brand-mark" aria-hidden="true">
+          <span>TN2</span>
+        </div>
         <div>
-          <h1>Top Notch 2 — 4 Kỹ Năng</h1>
-          <p class="subtitle">Listening · Speaking · Reading · Writing (Units 1–10)</p>
+          <h1>Top Notch 2</h1>
+          <p class="subtitle">Listening · Speaking · Reading · Writing · Units 1–10</p>
         </div>
       </div>
 
       <div class="topbar-stats">
-        <button id="global-stop-audio" class="btn btn-danger-soft hidden" type="button">⏹ Dừng đọc</button>
-        <div class="stat-pill" title="Điểm kinh nghiệm">
+        <button id="global-stop-audio" class="btn btn-danger-soft hidden" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          Dừng đọc
+        </button>
+        <div class="stat-pill stat-xp" title="Điểm kinh nghiệm">
+          <svg class="icon icon-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           <span class="stat-label">XP</span>
           <strong id="stat-xp">0</strong>
         </div>
-        <div class="stat-pill" title="Tiến độ hoàn thành 4 kỹ năng">
-          <span class="stat-label">4 Kỹ năng</span>
+        <div class="stat-pill stat-progress" title="Tiến độ hoàn thành 4 kỹ năng">
+          <svg class="icon icon-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span class="stat-label">Kỹ năng</span>
           <strong id="stat-skills">0/40</strong>
         </div>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Chuyển giao diện sáng tối" title="Chuyển giao diện sáng/tối">
-          <span id="theme-icon">🌙</span>
+          <span id="theme-icon" aria-hidden="true">🌙</span>
         </button>
       </div>
     </header>
@@ -38,11 +52,11 @@
       <div id="unit-pills" class="unit-pills"></div>
     </section>
 
-    <!-- Active Unit Overview Banner -->
-    <section class="unit-banner card" aria-label="Thông tin bài học hiện tại">
+    <!-- Active Unit Hero Banner -->
+    <section class="unit-banner" aria-label="Thông tin bài học hiện tại">
       <div class="unit-banner-main">
         <div class="unit-title-row">
-          <span id="unit-badge" class="badge badge-accent">Unit 1 · B1</span>
+          <span id="unit-badge" class="badge badge-hero">Unit 1 · B1</span>
           <h2 id="unit-title">Getting Acquainted</h2>
         </div>
         <p id="unit-vi-title" class="unit-vi-title">Làm quen &amp; Văn hóa giao tiếp</p>
@@ -51,21 +65,39 @@
       <div class="unit-skill-badges" id="unit-skill-badges"></div>
     </section>
 
-    <!-- Mode Tabs -->
+    <!-- Mode Tabs (Segmented Pill Nav) -->
     <nav class="mode-tabs" role="tablist" aria-label="Chế độ luyện tập">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-mode="vocab">📚 Từ vựng &amp; Ngữ pháp</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-mode="listening">🎧 Listening</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-mode="speaking">🗣️ Speaking</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-mode="reading">📖 Reading</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-mode="writing">✍️ Writing</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-mode="plan">🗺️ Lộ trình</button>
+      <button class="tab-btn active" role="tab" aria-selected="true" data-mode="vocab">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Từ vựng &amp; Ngữ pháp</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="listening">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <span>Listening</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="speaking">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        <span>Speaking</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="reading">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Reading</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="writing">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Writing</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="plan">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        <span>Lộ trình</span>
+      </button>
     </nav>
 
     <main class="stage">
       <!-- 1. VOCAB & GRAMMAR -->
       <section id="view-vocab" class="view active" aria-label="Từ vựng và Ngữ pháp">
         <div class="split-stack">
-          <div>
+          <div class="flashcard-section">
             <div class="section-head">
               <h3>Flashcard từ vựng trọng tâm</h3>
               <div class="flashcard-meta">
@@ -81,10 +113,16 @@
                   <h2 id="fc-word" class="word-display">—</h2>
                   <p id="fc-phonetic" class="phonetic"></p>
                   <div class="audio-actions">
-                    <button id="fc-speak" class="btn btn-soft" type="button">🔊 Nghe phát âm</button>
-                    <button id="fc-speak-slow" class="btn btn-ghost" type="button">🐢 Nghe chậm</button>
+                    <button id="fc-speak" class="btn btn-soft" type="button">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                      Nghe phát âm
+                    </button>
+                    <button id="fc-speak-slow" class="btn btn-ghost" type="button">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      Nghe chậm
+                    </button>
                   </div>
-                  <p class="flip-hint">Nhấn vào thẻ hoặc phím Space để xem nghĩa</p>
+                  <p class="flip-hint">Nhấn vào thẻ hoặc phím <kbd>Space</kbd> để xem nghĩa</p>
                 </div>
 
                 <div class="flashcard-face flashcard-back">
@@ -93,7 +131,10 @@
                   <div class="example-box">
                     <p id="fc-example" class="example-en"></p>
                   </div>
-                  <button id="fc-speak-example" class="btn btn-soft" type="button">🔊 Nghe câu ví dụ</button>
+                  <button id="fc-speak-example" class="btn btn-soft" type="button">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    Nghe câu ví dụ
+                  </button>
                 </div>
               </div>
             </div>
@@ -107,21 +148,23 @@
 
           <div class="card panel">
             <div class="section-head">
-              <h3 id="grammar-title">Ngữ pháp trọng tâm</h3>
-              <span class="badge badge-accent">Grammar Focus</span>
+              <div>
+                <span class="badge badge-accent">Grammar Focus</span>
+                <h3 id="grammar-title" class="panel-title">Ngữ pháp trọng tâm</h3>
+              </div>
             </div>
-            <p id="grammar-summary" class="body-text"></p>
+            <p id="grammar-summary" class="body-text grammar-summary-box"></p>
             <ul id="grammar-examples" class="example-list"></ul>
 
             <div class="divider"></div>
             <div class="section-head grammar-quiz-head">
               <div>
                 <h4 class="sub-heading">Bài tập ngữ pháp nhanh (50 câu / Unit)</h4>
-                <p class="muted-small">Chọn từng đợt 10 câu để luyện tập đỡ mỏi mắt, kết quả tự lưu trên máy.</p>
+                <p class="muted-small">Chọn từng đợt 10 câu để luyện tập đỡ mỏi mắt — tiến độ tự lưu trên trình duyệt.</p>
               </div>
               <div class="grammar-stats-row">
                 <span id="grammar-progress-badge" class="badge badge-success">Đã làm: 0/50 · Đúng: 0</span>
-                <button id="grammar-reset-btn" class="btn btn-ghost" type="button">↺ Làm lại đợt</button>
+                <button id="grammar-reset-btn" class="btn btn-ghost btn-sm" type="button">↺ Làm lại đợt</button>
               </div>
             </div>
             <div id="grammar-batch-tabs" class="batch-tabs" role="tablist" aria-label="Chọn đợt câu hỏi ngữ pháp"></div>
@@ -145,9 +188,15 @@
             <p class="body-text">Nghe đoạn hội thoại 1–2 lần trước khi mở transcript, sau đó trả lời các câu hỏi bên dưới.</p>
 
             <div class="audio-bar">
-              <button id="listen-play-normal" class="btn btn-primary" type="button">🔊 Nghe hội thoại (1.0x)</button>
-              <button id="listen-play-slow" class="btn btn-outline" type="button">🐢 Nghe chậm (0.75x)</button>
-              <button id="listen-toggle-script" class="btn btn-ghost" type="button">👁️ Hiện Script</button>
+              <button id="listen-play-normal" class="btn btn-primary" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Nghe hội thoại (1.0x)
+              </button>
+              <button id="listen-play-slow" class="btn btn-outline" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Nghe chậm (0.75x)
+              </button>
+              <button id="listen-toggle-script" class="btn btn-ghost" type="button">Hiện Script</button>
             </div>
 
             <div id="listen-script-box" class="script-box hidden"></div>
@@ -165,9 +214,12 @@
             </div>
 
             <div class="audio-bar">
-              <button id="dict-play" class="btn btn-primary" type="button">🔊 Nghe câu</button>
-              <button id="dict-slow" class="btn btn-outline" type="button">🐢 Nghe chậm</button>
-              <button id="dict-hint" class="btn btn-ghost" type="button">💡 Gợi ý từ</button>
+              <button id="dict-play" class="btn btn-primary" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Nghe câu
+              </button>
+              <button id="dict-slow" class="btn btn-outline" type="button">Nghe chậm</button>
+              <button id="dict-hint" class="btn btn-ghost" type="button">Gợi ý từ</button>
             </div>
 
             <p id="dict-hint-text" class="hint-text hidden"></p>
@@ -202,14 +254,14 @@
           <div class="recorder-box">
             <div class="recorder-head">
               <div>
-                <h4>🎙️ Phòng thu luyện nói (Thu âm &amp; tự nghe lại)</h4>
+                <h4>Phòng thu luyện nói (Thu âm &amp; tự nghe lại)</h4>
                 <p class="muted-small">Bấm bắt đầu để nói câu trả lời của bạn, sau đó nghe lại để kiểm tra ngữ điệu và phát âm.</p>
               </div>
-              <span id="rec-timer" class="badge">00:00</span>
+              <span id="rec-timer" class="badge timer-badge">00:00</span>
             </div>
 
             <div class="audio-bar">
-              <button id="rec-toggle" class="btn btn-primary" type="button">🎙️ Bắt đầu thu âm</button>
+              <button id="rec-toggle" class="btn btn-primary" type="button">Bắt đầu thu âm</button>
               <audio id="rec-playback" class="rec-audio hidden" controls></audio>
             </div>
             <p id="rec-error" class="error-note hidden"></p>
@@ -240,8 +292,11 @@
           </div>
 
           <div class="audio-bar">
-            <button id="reading-listen" class="btn btn-soft" type="button">🔊 Nghe đọc bài</button>
-            <button id="reading-listen-slow" class="btn btn-ghost" type="button">🐢 Nghe chậm</button>
+            <button id="reading-listen" class="btn btn-soft" type="button">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Nghe đọc bài
+            </button>
+            <button id="reading-listen-slow" class="btn btn-ghost" type="button">Nghe chậm</button>
           </div>
 
           <article id="reading-passage" class="reading-passage"></article>
@@ -281,9 +336,9 @@
           ></textarea>
 
           <div class="writing-meta">
-            <span id="writing-word-count">0 / 100 từ</span>
+            <span id="writing-word-count" class="badge">0 / 100 từ</span>
             <div class="writing-actions">
-              <button id="writing-toggle-model" class="btn btn-outline" type="button">📄 Xem bài mẫu</button>
+              <button id="writing-toggle-model" class="btn btn-outline" type="button">Xem bài mẫu</button>
               <button id="writing-check" class="btn btn-primary" type="button">✓ Chấm &amp; Kiểm tra bài viết</button>
             </div>
           </div>
@@ -293,7 +348,7 @@
           <div id="writing-model-box" class="model-box hidden">
             <div class="section-head">
               <h4>Bài viết mẫu tham khảo</h4>
-              <button id="writing-listen-model" class="btn btn-soft" type="button">🔊 Nghe đọc bài mẫu</button>
+              <button id="writing-listen-model" class="btn btn-soft" type="button">Nghe đọc bài mẫu</button>
             </div>
             <p id="writing-model-text" class="body-text pre-line"></p>
           </div>
@@ -309,7 +364,7 @@
                 <span class="badge badge-accent">Tiến độ tổng quan</span>
                 <h3 class="panel-title">Thống kê 4 kỹ năng Top Notch 2</h3>
               </div>
-              <span class="badge badge-success">Nền tảng: Đã học xong ENT104 (Top Notch 1)</span>
+              <span class="badge badge-success">Nền tảng: Đã học xong ENT104</span>
             </div>
             <div id="skill-bars" class="skill-bars"></div>
           </div>
@@ -317,7 +372,7 @@
           <div class="card panel">
             <div class="section-head">
               <div>
-                <span class="badge badge-accent">Lộ trình 5 tuần (2 Unit / tuần)</span>
+                <span class="badge badge-accent">Lộ trình 5 tuần · 2 Unit / tuần</span>
                 <h3 class="panel-title">Kế hoạch tự học 60 phút mỗi ngày</h3>
               </div>
             </div>
@@ -328,6 +383,6 @@
     </main>
   </div>
 
-  <script type="module" src="./src/app.js?v=2"></script>
+  <script type="module" src="./src/app.js?v=3"></script>
 </body>
 </html>
