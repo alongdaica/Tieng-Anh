@@ -169,7 +169,13 @@ const els = {
 
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
-  els.themeIcon.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  const isDark = state.theme === 'dark';
+  if (els.themeToggle) {
+    els.themeToggle.setAttribute('aria-checked', String(isDark));
+  }
+  if (els.themeIcon) {
+    els.themeIcon.textContent = isDark ? '☀️' : '🌙';
+  }
 }
 
 function renderStats() {
