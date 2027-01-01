@@ -1,9 +1,9 @@
-import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=11';
-import { GRAMMAR_BANK } from './data/grammar-bank.js?v=11';
-import { LISTENING_BANK } from './data/listening-bank.js?v=11';
-import { SPEAKING_BANK } from './data/speaking-bank.js?v=11';
-import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=11';
-import { createListeningPlayer, formatTime } from './listening-player.js?v=11';
+import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=12';
+import { GRAMMAR_BANK } from './data/grammar-bank.js?v=12';
+import { LISTENING_BANK } from './data/listening-bank.js?v=12';
+import { SPEAKING_BANK } from './data/speaking-bank.js?v=12';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=12';
+import { createListeningPlayer, formatTime } from './listening-player.js?v=12';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 
@@ -592,13 +592,17 @@ function renderListeningSegments() {
       });
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
+      // Highlight matching blank row below
+      els.listenBlanks.querySelectorAll('.blank-row').forEach((row, idx) => {
+        row.classList.toggle('is-active-seg', segNum > 0 && idx === segNum - 1);
+      });
     });
     return btn;
   };
 
   els.lpSegments.appendChild(makeSegBtn('Toàn bài', 0, true));
   info.forEach((seg) => {
-    els.lpSegments.appendChild(makeSegBtn(`Đoạn ${seg.number} (${formatTime(seg.durationSec)})`, seg.number, false));
+    els.lpSegments.appendChild(makeSegBtn(`Câu ${seg.number} (${formatTime(seg.durationSec)})`, seg.number, false));
   });
 }
 
@@ -607,7 +611,7 @@ function renderListening() {
   const data = getListeningData(unit);
   const done = getUnitProgress(unit.id).listening;
 
-  listeningPlayer.load(data.script);
+  listeningPlayer.load(data.script, data.blanks);
   renderListeningSegments();
 
   els.listenDialogueTitle.textContent = data.title;

@@ -1,4 +1,4 @@
-import { getEnglishVoices, getPreferredVoiceURI, showToast } from './audio.js?v=11';
+import { getEnglishVoices, getPreferredVoiceURI, showToast } from './audio.js?v=12';
 
 function splitTextToSentences(script) {
   const lines = String(script || '')
@@ -209,10 +209,67 @@ export function createListeningPlayer({ onStateChange }) {
     setTimeout(playStep, 40);
   }
 
-  function buildSegments() {
+  function buildSegments(blanks = []) {
     const total = allSentences.length;
-    const partCount = Math.min(5, Math.max(1, total));
     segments = [];
+    if (!total) return;
+
+    if (Array.isArray(blanks) && blanks.length > 0) {
+      // Find the ordered sentence index containing each blank's answer
+      let searchFrom = 0;
+      const anchors = blanks.map((b) => {
+        const candidates = [b.answer, ...(b.accept || [])]
+          .filter(Boolean)
+          .map((s) => String(s).toLowerCase());
+        let found = -1;
+        for (let i = searchFrom; i < total; i += 1) {
+          const low = allSentences[i].text.toLowerCase();
+          if (candidates.some((c) => low.includes(c))) {
+            found = i;
+            break;
+          }
+        }
+        if (found === -1) {
+          for (let i = 0; i < total; i += 1) {
+            const low = allSentences[i].text.toLowerCase();
+            if (candidates.some((c) => low.includes(c))) {
+              found = i;
+              break;
+            }
+          }
+        }
+        if (found >= 0) searchFrom = found;
+        return found;
+      });
+
+      const allValid = anchors.every((idx) => idx >= 0);
+      if (allValid) {
+        let prevEnd = -1;
+        for (let k = 0; k < anchors.length; k += 1) {
+          const anchor = anchors[k];
+          const nextAnchor = k < anchors.length - 1 ? anchors[k + 1] : total - 1;
+          const start = k === 0 ? 0 : Math.min(anchor, prevEnd + 1);
+          // End cleanly at this anchor if next anchor is strictly later, otherwise share the sentence
+          const end =
+            k === anchors.length - 1
+              ? total - 1
+              : nextAnchor > anchor
+                ? anchor
+                : anchor;
+          const idxs = [];
+          for (let i = Math.max(0, start); i <= Math.min(total - 1, end); i += 1) {
+            idxs.push(i);
+          }
+          if (!idxs.length) idxs.push(anchor);
+          segments.push(idxs);
+          prevEnd = idxs[idxs.length - 1];
+        }
+        return;
+      }
+    }
+
+    // Fallback: split evenly into 5 ordered parts
+    const partCount = Math.min(5, Math.max(1, total));
     for (let p = 0; p < partCount; p += 1) {
       const start = Math.floor((p * total) / partCount);
       const end = Math.floor(((p + 1) * total) / partCount);
@@ -233,10 +290,10 @@ export function createListeningPlayer({ onStateChange }) {
   }
 
   return {
-    load(script) {
+    load(script, blanks = []) {
       stop(true);
       allSentences = splitTextToSentences(script);
-      buildSegments();
+      buildSegments(blanks);
       activeSegment = 0;
       updateActiveIndices();
       emit();

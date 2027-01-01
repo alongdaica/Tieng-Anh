@@ -1398,6 +1398,12 @@ kbd {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.blank-row.is-active-seg {
+  border-color: var(--info);
+  background: var(--info-bg);
 }
 
 .blank-sentence {
