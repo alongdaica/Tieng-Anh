@@ -1,9 +1,10 @@
-import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=12';
-import { GRAMMAR_BANK } from './data/grammar-bank.js?v=12';
-import { LISTENING_BANK } from './data/listening-bank.js?v=12';
-import { SPEAKING_BANK } from './data/speaking-bank.js?v=12';
-import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=12';
-import { createListeningPlayer, formatTime } from './listening-player.js?v=12';
+import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=13';
+import { GRAMMAR_BANK } from './data/grammar-bank.js?v=13';
+import { LISTENING_BANK } from './data/listening-bank.js?v=13';
+import { SPEAKING_BANK } from './data/speaking-bank.js?v=13';
+import { READING_BANK } from './data/reading-bank.js?v=13';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=13';
+import { createListeningPlayer, formatTime } from './listening-player.js?v=13';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 
@@ -825,9 +826,10 @@ function setReadingSentence(idx) {
 
 function renderReading() {
   const unit = getUnit();
+  const reading = READING_BANK[unit.id] || unit.reading;
   const done = getUnitProgress(unit.id).reading;
 
-  els.readingTitle.textContent = unit.reading.title;
+  els.readingTitle.textContent = reading.title;
   els.readingDoneBadge.textContent = done ? '✓ Đã hoàn thành' : 'Chưa hoàn thành';
   els.readingDoneBadge.className = `badge ${done ? 'badge-success' : 'badge-muted'}`;
 
@@ -836,7 +838,7 @@ function renderReading() {
   els.readingPassage.appendChild(els.readingBar);
 
   readingSpans = [];
-  const paragraphs = unit.reading.passage
+  const paragraphs = reading.passage
     .split(/\n+/)
     .map((p) => p.trim())
     .filter(Boolean);
@@ -875,7 +877,7 @@ function renderReading() {
   readingCur = 0;
   requestAnimationFrame(() => setReadingSentence(0));
 
-  renderQuestionList(els.readingQuestions, unit.reading.questions, () => {
+  renderQuestionList(els.readingQuestions, reading.questions, () => {
     markSkillDone(unit.id, 'reading', 20);
     els.readingDoneBadge.textContent = '✓ Đã hoàn thành';
     els.readingDoneBadge.className = 'badge badge-success';
