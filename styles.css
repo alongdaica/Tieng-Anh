@@ -5,35 +5,36 @@
    ========================================================================== */
 
 :root {
-  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Geist', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', 'Be Vietnam Pro', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* ReUI Neutral Zinc Light Theme */
+  /* Flowmead + ReUI Light Theme */
   --bg: #fafafa;
   --surface: #ffffff;
-  --surface-muted: #f4f4f5;
+  --surface-muted: #f3f5fa;
   --surface-subtle: #fcfcfd;
-  --foreground: #09090b;
-  --foreground-secondary: #27272a;
-  --muted-foreground: #71717a;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
+  --foreground: #0b0f1a;
+  --foreground-secondary: #262c3d;
+  --muted-foreground: #646c80;
+  --border: #e3e6ef;
+  --border-strong: #cfd5e3;
 
-  /* Primary (ReUI Invert/Zinc-900) */
-  --primary: #18181b;
-  --primary-hover: #27272a;
-  --primary-foreground: #fafafa;
+  /* Primary (Flowmead Cobalt Blue) */
+  --primary: #1b48e8;
+  --primary-hover: #163cc4;
+  --primary-foreground: #ffffff;
 
-  /* ReUI Semantic State Tokens */
+  /* Semantic State Tokens */
   --success: #10b981;
-  --success-fg: #064e3b;
+  --success-fg: #065f46;
   --success-bg: rgba(16, 185, 129, 0.1);
-  --success-border: rgba(16, 185, 129, 0.2);
+  --success-border: rgba(16, 185, 129, 0.24);
 
-  --info: #7c3aed;
-  --info-fg: #4c1d95;
-  --info-bg: rgba(124, 58, 237, 0.08);
-  --info-border: rgba(124, 58, 237, 0.2);
+  --info: #1b48e8;
+  --info-fg: #1b48e8;
+  --info-bg: rgba(27, 72, 232, 0.08);
+  --info-border: rgba(27, 72, 232, 0.22);
 
   --warning: #eab308;
   --warning-fg: #713f12;
@@ -46,39 +47,40 @@
   --destructive-border: rgba(239, 68, 68, 0.22);
 
   /* Crisp minimal elevation */
-  --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
-  --shadow-sm: 0 1px 3px rgba(9, 9, 11, 0.06), 0 1px 2px -1px rgba(9, 9, 11, 0.04);
-  --shadow-frame: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-xs: 0 1px 2px rgba(11, 15, 26, 0.05);
+  --shadow-sm: 0 1px 3px rgba(11, 15, 26, 0.07), 0 1px 2px -1px rgba(11, 15, 26, 0.04);
+  --shadow-frame: 0 1px 2px rgba(11, 15, 26, 0.05);
 
   --radius-sm: 8px;
   --radius: 10px;
   --radius-lg: 14px;
   --ease-reui: cubic-bezier(0.22, 1, 0.36, 1);
-  --ring: 0 0 0 2px var(--bg), 0 0 0 4px #a1a1aa;
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(27, 72, 232, 0.45);
 }
 
 [data-theme='dark'] {
-  --bg: #09090b;
-  --surface: #0f0f12;
-  --surface-muted: #18181b;
-  --surface-subtle: #121215;
-  --foreground: #fafafa;
-  --foreground-secondary: #e4e4e7;
-  --muted-foreground: #a1a1aa;
-  --border: #27272a;
-  --border-strong: #3f3f46;
+  --bg: #080b14;
+  --surface: #0f1422;
+  --surface-muted: #161d30;
+  --surface-subtle: #111726;
+  --foreground: #f4f6fb;
+  --foreground-secondary: #dce2f0;
+  --muted-foreground: #96a0b8;
+  --border: #232c42;
+  --border-strong: #323f5c;
 
-  --primary: #fafafa;
-  --primary-hover: #e4e4e7;
-  --primary-foreground: #09090b;
+  --primary: #4f7bff;
+  --primary-hover: #6b92ff;
+  --primary-foreground: #ffffff;
 
   --success-fg: #34d399;
   --success-bg: rgba(16, 185, 129, 0.14);
   --success-border: rgba(16, 185, 129, 0.28);
 
-  --info-fg: #c4b5fd;
-  --info-bg: rgba(124, 58, 237, 0.16);
-  --info-border: rgba(124, 58, 237, 0.3);
+  --info: #4f7bff;
+  --info-fg: #93b4ff;
+  --info-bg: rgba(79, 123, 255, 0.16);
+  --info-border: rgba(79, 123, 255, 0.32);
 
   --warning-fg: #facc15;
   --warning-bg: rgba(234, 179, 8, 0.14);
@@ -91,7 +93,7 @@
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
   --shadow-frame: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --ring: 0 0 0 2px var(--bg), 0 0 0 4px #52525b;
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(79, 123, 255, 0.55);
 }
 
 *,
@@ -185,11 +187,12 @@ textarea:focus-visible,
 
 .brand h1 {
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
   color: var(--foreground);
-  line-height: 1.25;
+  line-height: 1.15;
 }
 
 .subtitle {
@@ -299,7 +302,7 @@ textarea:focus-visible,
 }
 
 [data-theme='dark'] .unit-pill.active .unit-dot {
-  background: rgba(9, 9, 11, 0.35);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .unit-pill.active .unit-dot.done {
@@ -350,10 +353,12 @@ textarea:focus-visible,
 
 .unit-title-row h2 {
   margin: 0;
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--foreground);
+  line-height: 1.2;
 }
 
 .unit-vi-title {
@@ -480,8 +485,9 @@ textarea:focus-visible,
 .section-head h3,
 .panel-title {
   margin: 4px 0 0;
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 500;
   letter-spacing: -0.015em;
   color: var(--foreground);
 }
@@ -719,16 +725,18 @@ textarea:focus-visible,
 
 .word-display {
   margin: 0;
-  font-size: clamp(1.9rem, 4vw, 2.5rem);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4.4vw, 2.85rem);
+  font-weight: 500;
   letter-spacing: -0.03em;
   color: var(--foreground);
 }
 
 .meaning-display {
   margin: 0 0 14px;
-  font-size: clamp(1.35rem, 3vw, 1.85rem);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  font-weight: 500;
   color: var(--foreground);
   letter-spacing: -0.02em;
 }
@@ -1769,10 +1777,11 @@ kbd {
   position: relative;
   margin: 12px 0 0;
   padding-left: 18px;
-  font-size: 16.5px;
+  font-family: var(--font-serif);
+  font-size: 18px;
   line-height: 1.78;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  letter-spacing: -0.005em;
   color: var(--foreground);
   outline: none;
   border-radius: 8px;
