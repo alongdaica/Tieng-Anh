@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=13" />
+  <link rel="stylesheet" href="./styles.css?v=14" />
 </head>
 <body>
   <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
@@ -261,33 +261,26 @@
           <div class="card panel">
             <div class="section-head">
               <div>
-                <span class="badge badge-accent">Dictation</span>
-                <h3 class="panel-title">Nghe chép chính tả câu mẫu</h3>
+                <span class="badge badge-accent">Dialogue Quiz · A / B / C / D</span>
+                <h3 id="dialogue-title" class="panel-title">Nghe hội thoại &amp; chọn đáp án</h3>
               </div>
-              <span id="dictation-counter" class="badge">Câu 1 / 3</span>
+              <span id="dialogue-count-badge" class="badge">0 câu</span>
             </div>
+
+            <p class="body-text">Nghe đoạn hội thoại ngắn (dùng chung <strong>giọng đọc &amp; tốc độ</strong> đã chọn ở trên) rồi chọn đáp án <strong>A / B / C / D</strong> đúng nhất.</p>
 
             <div class="audio-bar">
-              <button id="dict-play" class="btn btn-primary" type="button">
+              <button id="dialogue-play" class="btn btn-primary" type="button">
                 <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                Nghe câu
+                Nghe hội thoại
               </button>
-              <button id="dict-slow" class="btn btn-outline" type="button">Nghe chậm</button>
-              <button id="dict-hint" class="btn btn-ghost" type="button">Gợi ý từ</button>
+              <button id="dialogue-stop" class="btn btn-outline" type="button">⏹ Dừng</button>
+              <button id="dialogue-toggle-script" class="btn btn-ghost" type="button">Hiện Script</button>
             </div>
 
-            <p id="dict-hint-text" class="hint-text hidden"></p>
+            <div id="dialogue-script-box" class="script-box pre-line hidden"></div>
 
-            <form id="dict-form" class="listen-form" autocomplete="off">
-              <input id="dict-input" type="text" class="text-input" placeholder="Gõ lại câu tiếng Anh bạn nghe được..." required />
-              <button type="submit" class="btn btn-success">Kiểm tra</button>
-            </form>
-
-            <div id="dict-feedback" class="feedback-box hidden" aria-live="polite"></div>
-
-            <div class="panel-footer">
-              <button id="dict-next" class="btn btn-outline" type="button">Câu tiếp theo →</button>
-            </div>
+            <div id="dialogue-questions" class="quiz-stack"></div>
           </div>
         </div>
       </section>
@@ -453,6 +446,6 @@
     </main>
   </div>
 
-  <script type="module" src="./src/app.js?v=13"></script>
+  <script type="module" src="./src/app.js?v=14"></script>
 </body>
 </html>

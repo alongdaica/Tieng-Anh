@@ -1,10 +1,10 @@
-import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=13';
-import { GRAMMAR_BANK } from './data/grammar-bank.js?v=13';
-import { LISTENING_BANK } from './data/listening-bank.js?v=13';
-import { SPEAKING_BANK } from './data/speaking-bank.js?v=13';
-import { READING_BANK } from './data/reading-bank.js?v=13';
-import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=13';
-import { createListeningPlayer, formatTime } from './listening-player.js?v=13';
+import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=14';
+import { GRAMMAR_BANK } from './data/grammar-bank.js?v=14';
+import { LISTENING_BANK } from './data/listening-bank.js?v=14';
+import { SPEAKING_BANK } from './data/speaking-bank.js?v=14';
+import { READING_BANK } from './data/reading-bank.js?v=14';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=14';
+import { createListeningPlayer, formatTime } from './listening-player.js?v=14';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 
@@ -146,15 +146,13 @@ const els = {
   listenResetBlanks: document.getElementById('listen-reset-blanks'),
   listenBlanksFeedback: document.getElementById('listen-blanks-feedback'),
   voiceSelect: document.getElementById('voice-select'),
-  dictCounter: document.getElementById('dictation-counter'),
-  dictPlay: document.getElementById('dict-play'),
-  dictSlow: document.getElementById('dict-slow'),
-  dictHint: document.getElementById('dict-hint'),
-  dictHintText: document.getElementById('dict-hint-text'),
-  dictForm: document.getElementById('dict-form'),
-  dictInput: document.getElementById('dict-input'),
-  dictFeedback: document.getElementById('dict-feedback'),
-  dictNext: document.getElementById('dict-next'),
+  dialogueTitle: document.getElementById('dialogue-title'),
+  dialogueCountBadge: document.getElementById('dialogue-count-badge'),
+  dialoguePlay: document.getElementById('dialogue-play'),
+  dialogueStop: document.getElementById('dialogue-stop'),
+  dialogueToggleScript: document.getElementById('dialogue-toggle-script'),
+  dialogueScriptBox: document.getElementById('dialogue-script-box'),
+  dialogueQuestions: document.getElementById('dialogue-questions'),
   // Speaking
   speakDoneBadge: document.getElementById('speak-done-badge'),
   spImage: document.getElementById('sp-image'),
@@ -668,20 +666,31 @@ function renderListening() {
     els.listenBlanks.appendChild(row);
   });
 
-  renderDictation();
+  renderDialogueQuiz();
 }
 
-function renderDictation() {
+function renderDialogueQuiz() {
   const unit = getUnit();
-  const list = unit.listening.dictation;
-  if (state.dictIndex >= list.length) state.dictIndex = 0;
+  const questions = (unit.listening.questions || []).map((item) => ({
+    ...item,
+    options: item.options.map((opt, idx) => `${String.fromCharCode(65 + idx)}. ${opt}`),
+  }));
 
-  els.dictCounter.textContent = `Câu ${state.dictIndex + 1} / ${list.length}`;
-  els.dictInput.value = '';
-  els.dictHintText.textContent = '';
-  els.dictHintText.classList.add('hidden');
-  els.dictFeedback.className = 'feedback-box hidden';
-  els.dictFeedback.textContent = '';
+  if (els.dialogueTitle) els.dialogueTitle.textContent = unit.listening.title;
+  if (els.dialogueCountBadge) els.dialogueCountBadge.textContent = `${questions.length} câu`;
+  if (els.dialogueScriptBox) {
+    els.dialogueScriptBox.textContent = unit.listening.script;
+    els.dialogueScriptBox.classList.add('hidden');
+  }
+  if (els.dialogueToggleScript) els.dialogueToggleScript.textContent = 'Hiện Script';
+
+  if (els.dialogueQuestions) {
+    renderQuestionList(els.dialogueQuestions, questions, () => {
+      markSkillDone(unit.id, 'listening', 20);
+      els.listenDoneBadge.textContent = '✓ Đã hoàn thành';
+      els.listenDoneBadge.className = 'badge badge-success';
+    });
+  }
 }
 
 function normalizeText(str) {
@@ -1193,48 +1202,21 @@ els.listenBlanksForm.addEventListener('submit', (e) => {
   }
 });
 
-els.dictPlay.addEventListener('click', () => {
-  const sentence = getUnit().listening.dictation[state.dictIndex];
-  if (sentence) speakEnglish(sentence, 0.95, 'Dictation');
+// Dialogue A/B/C/D events (uses the exact voice & speed selected above)
+els.dialoguePlay.addEventListener('click', () => {
+  listeningPlayer.stop();
+  const unit = getUnit();
+  const rate = Number(els.listenRateSelect?.value) || 0.92;
+  speakEnglish(unit.listening.script, rate, unit.listening.title);
 });
 
-els.dictSlow.addEventListener('click', () => {
-  const sentence = getUnit().listening.dictation[state.dictIndex];
-  if (sentence) speakEnglish(sentence, 0.7, 'Dictation (chậm)');
+els.dialogueStop.addEventListener('click', () => {
+  stopSpeaking();
 });
 
-els.dictHint.addEventListener('click', () => {
-  const sentence = getUnit().listening.dictation[state.dictIndex];
-  if (!sentence) return;
-  const masked = sentence
-    .split(' ')
-    .map((w) => (w.length <= 2 ? w : `${w[0]}${'_'.repeat(Math.min(w.length - 1, 5))}`))
-    .join(' ');
-  els.dictHintText.textContent = `Gợi ý: ${masked}`;
-  els.dictHintText.classList.remove('hidden');
-});
-
-els.dictForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const expected = getUnit().listening.dictation[state.dictIndex];
-  if (!expected) return;
-
-  const userNorm = normalizeText(els.dictInput.value);
-  const expNorm = normalizeText(expected);
-
-  if (userNorm === expNorm) {
-    addXp(15);
-    els.dictFeedback.className = 'feedback-box correct';
-    els.dictFeedback.textContent = `Chính xác 100%! (+15 XP) — "${expected}"`;
-  } else {
-    els.dictFeedback.className = 'feedback-box wrong';
-    els.dictFeedback.textContent = `Gần đúng rồi! Câu chuẩn: "${expected}"`;
-  }
-});
-
-els.dictNext.addEventListener('click', () => {
-  state.dictIndex += 1;
-  renderDictation();
+els.dialogueToggleScript.addEventListener('click', () => {
+  const hidden = els.dialogueScriptBox.classList.toggle('hidden');
+  els.dialogueToggleScript.textContent = hidden ? 'Hiện Script' : 'Ẩn Script';
 });
 
 // Speaking Voice Recorder
