@@ -1,6 +1,7 @@
 let currentAudio = null;
 let toastTimer = null;
 let playingCallback = null;
+let speechQueueId = 0;
 
 export function onPlaybackChange(cb) {
   playingCallback = cb;
@@ -32,6 +33,7 @@ export function showToast(message, isError = false) {
 }
 
 export function stopSpeaking() {
+  speechQueueId += 1;
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.src = '';
@@ -43,6 +45,26 @@ export function stopSpeaking() {
   notifyPlayback(false);
 }
 
+function splitIntoChunks(text, maxLen = 190) {
+  const sentences = text
+    .replace(/\n+/g, ' ')
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const chunks = [];
+  let buf = '';
+  for (const s of sentences) {
+    if ((buf + ' ' + s).trim().length <= maxLen) {
+      buf = (buf + ' ' + s).trim();
+    } else {
+      if (buf) chunks.push(buf);
+      buf = s;
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks.length ? chunks : [text];
+}
+
 function speakWithWebSpeech(text, rate = 1.0) {
   if (!('speechSynthesis' in window) || !text) {
     showToast('Trình duyệt không hỗ trợ phát âm.', true);
@@ -51,21 +73,40 @@ function speakWithWebSpeech(text, rate = 1.0) {
   }
   window.speechSynthesis.cancel();
   window.speechSynthesis.resume();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
-  utterance.rate = rate;
+
+  const myQueueId = ++speechQueueId;
+  const chunks = text.length > 190 ? splitIntoChunks(text, 190) : [text];
   const voices = window.speechSynthesis.getVoices();
   const enVoice =
     voices.find((v) => v.lang.toLowerCase().startsWith('en-us')) ||
     voices.find((v) => v.lang.toLowerCase().startsWith('en'));
-  if (enVoice) utterance.voice = enVoice;
-  utterance.onend = () => notifyPlayback(false);
-  utterance.onerror = () => {
-    notifyPlayback(false);
-    showToast('Không thể phát âm thanh trên trình duyệt này.', true);
-  };
+
+  let idx = 0;
   notifyPlayback(true);
-  setTimeout(() => window.speechSynthesis.speak(utterance), 40);
+
+  const speakNext = () => {
+    if (myQueueId !== speechQueueId) return;
+    if (idx >= chunks.length) {
+      notifyPlayback(false);
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(chunks[idx++]);
+    utterance.lang = 'en-US';
+    utterance.rate = rate;
+    if (enVoice) utterance.voice = enVoice;
+    utterance.onend = () => {
+      if (myQueueId !== speechQueueId) return;
+      setTimeout(speakNext, 120);
+    };
+    utterance.onerror = () => {
+      if (myQueueId !== speechQueueId) return;
+      notifyPlayback(false);
+      showToast('Không thể phát âm thanh trên trình duyệt này.', true);
+    };
+    window.speechSynthesis.speak(utterance);
+  };
+
+  setTimeout(speakNext, 40);
 }
 
 export async function speakEnglish(text, rate = 1.0, label = '') {

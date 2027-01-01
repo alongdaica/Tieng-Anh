@@ -1,5 +1,6 @@
 import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js';
 import { GRAMMAR_BANK } from './data/grammar-bank.js';
+import { LISTENING_BANK } from './data/listening-bank.js';
 import { createVoiceRecorder, onPlaybackChange, showToast, speakEnglish, stopSpeaking } from './audio.js';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
@@ -118,13 +119,18 @@ const els = {
   grammarResetBtn: document.getElementById('grammar-reset-btn'),
   grammarQuiz: document.getElementById('grammar-quiz'),
   // Listening
+  listenDurationBadge: document.getElementById('listen-duration-badge'),
   listenDialogueTitle: document.getElementById('listen-dialogue-title'),
   listenDoneBadge: document.getElementById('listen-done-badge'),
   listenPlayNormal: document.getElementById('listen-play-normal'),
   listenPlaySlow: document.getElementById('listen-play-slow'),
+  listenToggleClues: document.getElementById('listen-toggle-clues'),
   listenToggleScript: document.getElementById('listen-toggle-script'),
   listenScriptBox: document.getElementById('listen-script-box'),
-  listenQuestions: document.getElementById('listen-questions'),
+  listenBlanksForm: document.getElementById('listen-blanks-form'),
+  listenBlanks: document.getElementById('listen-blanks'),
+  listenResetBlanks: document.getElementById('listen-reset-blanks'),
+  listenBlanksFeedback: document.getElementById('listen-blanks-feedback'),
   dictCounter: document.getElementById('dictation-counter'),
   dictPlay: document.getElementById('dict-play'),
   dictSlow: document.getElementById('dict-slow'),
@@ -506,22 +512,72 @@ function renderVocabAndGrammar() {
   renderGrammarQuiz(unit);
 }
 
-// 2. LISTENING
+// 2. LISTENING (Long 2-3 min passage + Fill-in-the-Blank)
+function getListeningData(unit) {
+  return LISTENING_BANK[unit.id] || {
+    title: unit.listening.title,
+    duration: '~2 phút',
+    script: unit.listening.script,
+    blanks: [],
+  };
+}
+
 function renderListening() {
   const unit = getUnit();
+  const data = getListeningData(unit);
   const done = getUnitProgress(unit.id).listening;
 
-  els.listenDialogueTitle.textContent = unit.listening.title;
+  els.listenDialogueTitle.textContent = data.title;
+  els.listenDurationBadge.textContent = data.duration;
   els.listenDoneBadge.textContent = done ? '✓ Đã hoàn thành' : 'Chưa hoàn thành';
   els.listenDoneBadge.className = `badge ${done ? 'badge-success' : 'badge-muted'}`;
-  els.listenScriptBox.textContent = unit.listening.script;
+  els.listenScriptBox.textContent = data.script;
   els.listenScriptBox.classList.add('hidden');
-  els.listenToggleScript.textContent = '👁️ Hiện Script';
+  els.listenToggleScript.textContent = 'Hiện Script';
+  els.listenToggleClues.textContent = 'Hiện gợi ý';
+  els.listenBlanksFeedback.className = 'feedback-box hidden';
+  els.listenBlanksFeedback.textContent = '';
 
-  renderQuestionList(els.listenQuestions, unit.listening.questions, () => {
-    markSkillDone(unit.id, 'listening', 20);
-    els.listenDoneBadge.textContent = '✓ Đã hoàn thành';
-    els.listenDoneBadge.className = 'badge badge-success';
+  els.listenBlanks.innerHTML = '';
+  data.blanks.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'blank-row';
+
+    const sentence = document.createElement('div');
+    sentence.className = 'blank-sentence';
+
+    const num = document.createElement('span');
+    num.className = 'blank-num';
+    num.textContent = `${idx + 1}.`;
+    sentence.appendChild(num);
+
+    sentence.appendChild(document.createTextNode(`${item.before} `));
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'blank-input';
+    input.dataset.index = String(idx);
+    input.placeholder = 'điền từ...';
+    input.setAttribute('aria-label', `Chỗ trống câu ${idx + 1}`);
+    sentence.appendChild(input);
+
+    sentence.appendChild(document.createTextNode(` ${item.after}`));
+    row.appendChild(sentence);
+
+    const meta = document.createElement('div');
+    meta.className = 'blank-meta';
+
+    const clue = document.createElement('span');
+    clue.className = 'blank-clue hidden';
+    clue.textContent = `Gợi ý: ${item.clue}`;
+    meta.appendChild(clue);
+
+    const ansTag = document.createElement('span');
+    ansTag.className = 'blank-answer-tag hidden';
+    meta.appendChild(ansTag);
+
+    row.appendChild(meta);
+    els.listenBlanks.appendChild(row);
   });
 
   renderDictation();
@@ -862,18 +918,77 @@ document.addEventListener('keydown', (e) => {
 
 // Listening events
 els.listenPlayNormal.addEventListener('click', () => {
-  const unit = getUnit();
-  speakEnglish(unit.listening.script, 0.95, unit.listening.title);
+  const data = getListeningData(getUnit());
+  speakEnglish(data.script, 0.92, data.title);
 });
 
 els.listenPlaySlow.addEventListener('click', () => {
-  const unit = getUnit();
-  speakEnglish(unit.listening.script, 0.72, `${unit.listening.title} (chậm)`);
+  const data = getListeningData(getUnit());
+  speakEnglish(data.script, 0.78, `${data.title} (chậm)`);
+});
+
+els.listenToggleClues.addEventListener('click', () => {
+  const clues = els.listenBlanks.querySelectorAll('.blank-clue');
+  const shouldShow = clues.length > 0 && clues[0].classList.contains('hidden');
+  clues.forEach((el) => el.classList.toggle('hidden', !shouldShow));
+  els.listenToggleClues.textContent = shouldShow ? 'Ẩn gợi ý' : 'Hiện gợi ý';
 });
 
 els.listenToggleScript.addEventListener('click', () => {
   const hidden = els.listenScriptBox.classList.toggle('hidden');
-  els.listenToggleScript.textContent = hidden ? '👁️ Hiện Script' : '🙈 Ẩn Script';
+  els.listenToggleScript.textContent = hidden ? 'Hiện Script' : 'Ẩn Script';
+});
+
+els.listenResetBlanks.addEventListener('click', () => {
+  renderListening();
+  showToast('↺ Đã đặt lại phần điền từ Listening.');
+});
+
+els.listenBlanksForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const unit = getUnit();
+  const data = getListeningData(unit);
+  const inputs = els.listenBlanks.querySelectorAll('.blank-input');
+  let correctCount = 0;
+
+  data.blanks.forEach((item, idx) => {
+    const input = inputs[idx];
+    const row = input.closest('.blank-row');
+    const ansTag = row.querySelector('.blank-answer-tag');
+    const val = normalizeText(input.value);
+    const validAnswers = (item.accept || [item.answer]).map(normalizeText);
+    const isCorrect = val.length > 0 && validAnswers.includes(val);
+
+    input.classList.remove('correct', 'wrong');
+    input.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    if (isCorrect) {
+      correctCount += 1;
+      ansTag.textContent = '✓ Chính xác';
+      ansTag.classList.remove('hidden');
+    } else {
+      ansTag.textContent = `Đáp án đúng: ${item.answer}`;
+      ansTag.classList.remove('hidden');
+    }
+  });
+
+  const total = data.blanks.length;
+  if (correctCount === total) {
+    markSkillDone(unit.id, 'listening', 25);
+    els.listenDoneBadge.textContent = '✓ Đã hoàn thành';
+    els.listenDoneBadge.className = 'badge badge-success';
+    els.listenBlanksFeedback.className = 'feedback-box correct';
+    els.listenBlanksFeedback.textContent = `Xuất sắc! Bạn điền đúng ${correctCount}/${total} từ (+25 XP).`;
+  } else if (correctCount >= Math.ceil(total * 0.6)) {
+    markSkillDone(unit.id, 'listening', 20);
+    els.listenDoneBadge.textContent = '✓ Đã hoàn thành';
+    els.listenDoneBadge.className = 'badge badge-success';
+    els.listenBlanksFeedback.className = 'feedback-box info';
+    els.listenBlanksFeedback.textContent = `Khá tốt! Đúng ${correctCount}/${total} từ. Xem đáp án gợi ý ở từng dòng và nghe lại đoạn chưa rõ nhé.`;
+  } else {
+    els.listenBlanksFeedback.className = 'feedback-box wrong';
+    els.listenBlanksFeedback.textContent = `Bạn đúng ${correctCount}/${total} từ. Thử bấm "Hiện gợi ý" hoặc nghe chậm 0.78x rồi điền lại nhé!`;
+  }
 });
 
 els.dictPlay.addEventListener('click', () => {

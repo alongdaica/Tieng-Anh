@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
@@ -186,29 +186,40 @@
           <div class="card panel">
             <div class="section-head">
               <div>
-                <span class="badge badge-accent">Listening Comprehension</span>
+                <div class="badge-row">
+                  <span class="badge badge-accent">Long Listening</span>
+                  <span id="listen-duration-badge" class="badge">~2.5 phút</span>
+                </div>
                 <h3 id="listen-dialogue-title" class="panel-title">—</h3>
               </div>
               <span id="listen-done-badge" class="badge badge-muted">Chưa hoàn thành</span>
             </div>
 
-            <p class="body-text">Nghe đoạn hội thoại 1–2 lần trước khi mở transcript, sau đó trả lời các câu hỏi bên dưới.</p>
+            <p class="body-text">Nghe trọn đoạn hội thoại dài (2–3 phút) rồi <strong>điền từ phù hợp vào chỗ trống</strong> cho từng câu trả lời bên dưới.</p>
 
             <div class="audio-bar">
               <button id="listen-play-normal" class="btn btn-primary" type="button">
                 <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                Nghe hội thoại (1.0x)
+                Nghe đoạn dài (1.0x)
               </button>
               <button id="listen-play-slow" class="btn btn-outline" type="button">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                Nghe chậm (0.75x)
+                Nghe chậm (0.78x)
               </button>
+              <button id="listen-toggle-clues" class="btn btn-soft" type="button">Hiện gợi ý</button>
               <button id="listen-toggle-script" class="btn btn-ghost" type="button">Hiện Script</button>
             </div>
 
-            <div id="listen-script-box" class="script-box hidden"></div>
+            <div id="listen-script-box" class="script-box pre-line hidden"></div>
 
-            <div id="listen-questions" class="quiz-stack"></div>
+            <form id="listen-blanks-form" class="blanks-form" autocomplete="off">
+              <div id="listen-blanks" class="quiz-stack"></div>
+              <div class="blanks-actions">
+                <button id="listen-reset-blanks" class="btn btn-outline" type="button">↺ Làm lại</button>
+                <button id="listen-check-blanks" class="btn btn-success" type="submit">✓ Kiểm tra đáp án</button>
+              </div>
+            </form>
+            <div id="listen-blanks-feedback" class="feedback-box hidden" aria-live="polite"></div>
           </div>
 
           <div class="card panel">
@@ -390,6 +401,6 @@
     </main>
   </div>
 
-  <script type="module" src="./src/app.js?v=5"></script>
+  <script type="module" src="./src/app.js?v=6"></script>
 </body>
 </html>
