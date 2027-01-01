@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
@@ -198,19 +198,52 @@
             <p class="body-text">Nghe trọn đoạn hội thoại dài (2–3 phút) rồi <strong>điền từ phù hợp vào chỗ trống</strong> cho từng câu trả lời bên dưới.</p>
 
             <div class="audio-bar">
-              <button id="listen-play-normal" class="btn btn-primary" type="button">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                Nghe đoạn dài (1.0x)
-              </button>
-              <button id="listen-play-slow" class="btn btn-outline" type="button">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                Nghe chậm (0.78x)
-              </button>
               <button id="listen-toggle-clues" class="btn btn-soft" type="button">Hiện gợi ý</button>
               <button id="listen-toggle-script" class="btn btn-ghost" type="button">Hiện Script</button>
               <select id="voice-select" class="voice-select" aria-label="Chọn giọng đọc tiếng Anh" title="Chọn giọng đọc tự nhiên (khuyên dùng Natural / Google)">
                 <option value="">Giọng tự động (Tốt nhất)</option>
               </select>
+              <select id="listen-rate-select" class="voice-select" aria-label="Chọn tốc độ đọc" title="Tốc độ phát âm">
+                <option value="0.75">Tốc độ 0.75x (Chậm)</option>
+                <option value="0.92" selected>Tốc độ 0.92x (Vừa)</option>
+                <option value="1">Tốc độ 1.0x (Chuẩn)</option>
+                <option value="1.15">Tốc độ 1.15x (Nhanh)</option>
+              </select>
+            </div>
+
+            <!-- Custom Audio Player Bar (ReUI / Spotify-style) -->
+            <div class="lp-player" aria-label="Thanh điều khiển âm thanh bài nghe">
+              <div class="lp-segments-row">
+                <span class="lp-seg-label">Cắt đoạn:</span>
+                <div id="lp-segments" class="lp-segments" role="tablist" aria-label="Chọn đoạn nghe từ 1 đến 5"></div>
+              </div>
+
+              <div class="lp-controls">
+                <button id="lp-prev" class="lp-icon-btn" type="button" title="Câu trước" aria-label="Câu trước">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><rect x="5" y="4" width="2.5" height="16" rx="1"/></svg>
+                </button>
+                <button id="lp-play" class="lp-play-btn" type="button" title="Phát / Tạm dừng" aria-label="Phát hoặc tạm dừng">
+                  <svg id="lp-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                  <svg id="lp-icon-pause" class="hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+                </button>
+                <button id="lp-next" class="lp-icon-btn" type="button" title="Câu tiếp theo" aria-label="Câu tiếp theo">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><rect x="16.5" y="4" width="2.5" height="16" rx="1"/></svg>
+                </button>
+                <button id="lp-loop" class="lp-icon-btn" type="button" title="Lặp lại đoạn đang chọn" aria-label="Lặp lại đoạn" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                </button>
+              </div>
+
+              <div class="lp-timeline">
+                <span id="lp-current" class="lp-time">0:00</span>
+                <input id="lp-seek" class="lp-seek" type="range" min="0" max="100" step="0.5" value="0" aria-label="Tua thời gian bài nghe" />
+                <span id="lp-total" class="lp-time">0:00</span>
+              </div>
+
+              <div class="lp-status-row">
+                <span id="lp-sent-info" class="muted-small">Câu 1 / 1</span>
+                <button id="lp-stop" class="btn btn-ghost btn-sm" type="button">⏹ Đặt lại từ đầu</button>
+              </div>
             </div>
 
             <div id="listen-script-box" class="script-box pre-line hidden"></div>
@@ -404,6 +437,6 @@
     </main>
   </div>
 
-  <script type="module" src="./src/app.js?v=8"></script>
+  <script type="module" src="./src/app.js?v=9"></script>
 </body>
 </html>

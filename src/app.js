@@ -1,7 +1,8 @@
-import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=8';
-import { GRAMMAR_BANK } from './data/grammar-bank.js?v=8';
-import { LISTENING_BANK } from './data/listening-bank.js?v=8';
-import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=8';
+import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=9';
+import { GRAMMAR_BANK } from './data/grammar-bank.js?v=9';
+import { LISTENING_BANK } from './data/listening-bank.js?v=9';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=9';
+import { createListeningPlayer, formatTime } from './listening-player.js?v=9';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 
@@ -122,8 +123,19 @@ const els = {
   listenDurationBadge: document.getElementById('listen-duration-badge'),
   listenDialogueTitle: document.getElementById('listen-dialogue-title'),
   listenDoneBadge: document.getElementById('listen-done-badge'),
-  listenPlayNormal: document.getElementById('listen-play-normal'),
-  listenPlaySlow: document.getElementById('listen-play-slow'),
+  listenRateSelect: document.getElementById('listen-rate-select'),
+  lpSegments: document.getElementById('lp-segments'),
+  lpPrev: document.getElementById('lp-prev'),
+  lpPlay: document.getElementById('lp-play'),
+  lpIconPlay: document.getElementById('lp-icon-play'),
+  lpIconPause: document.getElementById('lp-icon-pause'),
+  lpNext: document.getElementById('lp-next'),
+  lpLoop: document.getElementById('lp-loop'),
+  lpCurrent: document.getElementById('lp-current'),
+  lpSeek: document.getElementById('lp-seek'),
+  lpTotal: document.getElementById('lp-total'),
+  lpSentInfo: document.getElementById('lp-sent-info'),
+  lpStop: document.getElementById('lp-stop'),
   listenToggleClues: document.getElementById('listen-toggle-clues'),
   listenToggleScript: document.getElementById('listen-toggle-script'),
   listenScriptBox: document.getElementById('listen-script-box'),
@@ -255,8 +267,15 @@ function renderHeaderAndUnits() {
   renderUnitBanner();
 }
 
-function selectUnit(unitId) {
+function stopAllAudio() {
   stopSpeaking();
+  if (typeof listeningPlayer !== 'undefined' && listeningPlayer) {
+    listeningPlayer.stop();
+  }
+}
+
+function selectUnit(unitId) {
+  stopAllAudio();
   state.unitId = unitId;
   state.fcIndex = 0;
   state.dictIndex = 0;
@@ -267,7 +286,7 @@ function selectUnit(unitId) {
 }
 
 function setMode(mode) {
-  stopSpeaking();
+  stopAllAudio();
   state.mode = mode;
   els.tabButtons.forEach((btn) => {
     const active = btn.dataset.mode === mode;
@@ -523,10 +542,65 @@ function getListeningData(unit) {
   };
 }
 
+let isSeeking = false;
+
+const listeningPlayer = createListeningPlayer({
+  onStateChange(info) {
+    const playing = info.isPlaying && !info.isPaused;
+    els.lpIconPlay.classList.toggle('hidden', playing);
+    els.lpIconPause.classList.toggle('hidden', !playing);
+    els.lpLoop.classList.toggle('active', info.loop);
+    els.lpLoop.setAttribute('aria-pressed', String(info.loop));
+    els.lpTotal.textContent = formatTime(info.totalSec);
+    if (!isSeeking) {
+      els.lpCurrent.textContent = formatTime(info.currentSec);
+      els.lpSeek.max = String(Math.max(1, Math.round(info.totalSec)));
+      els.lpSeek.value = String(Math.min(info.currentSec, info.totalSec));
+    }
+    const segLabel = info.segment === 0 ? 'Toàn bài' : `Đoạn ${info.segment}`;
+    const shownIdx = info.count ? Math.min(info.cursor + 1, info.count) : 0;
+    els.lpSentInfo.textContent = `${segLabel} · Câu ${shownIdx} / ${info.count}`;
+    els.stopAudioBtn.classList.toggle('hidden', !playing);
+  },
+});
+
+function renderListeningSegments() {
+  if (!els.lpSegments) return;
+  const info = listeningPlayer.getSegmentInfo();
+  els.lpSegments.innerHTML = '';
+
+  const makeSegBtn = (label, segNum, active) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `lp-seg-btn${active ? ' active' : ''}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(active));
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      listeningPlayer.setSegment(segNum);
+      els.lpSegments.querySelectorAll('.lp-seg-btn').forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    });
+    return btn;
+  };
+
+  els.lpSegments.appendChild(makeSegBtn('Toàn bài', 0, true));
+  info.forEach((seg) => {
+    els.lpSegments.appendChild(makeSegBtn(`Đoạn ${seg.number} (${formatTime(seg.durationSec)})`, seg.number, false));
+  });
+}
+
 function renderListening() {
   const unit = getUnit();
   const data = getListeningData(unit);
   const done = getUnitProgress(unit.id).listening;
+
+  listeningPlayer.load(data.script);
+  renderListeningSegments();
 
   els.listenDialogueTitle.textContent = data.title;
   els.listenDurationBadge.textContent = data.duration;
@@ -828,7 +902,7 @@ onPlaybackChange((isPlaying) => {
   els.stopAudioBtn.classList.toggle('hidden', !isPlaying);
 });
 
-els.stopAudioBtn.addEventListener('click', stopSpeaking);
+els.stopAudioBtn.addEventListener('click', stopAllAudio);
 
 els.grammarResetBtn.addEventListener('click', () => {
   const unit = getUnit();
@@ -918,14 +992,27 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Listening events
-els.listenPlayNormal.addEventListener('click', () => {
-  const data = getListeningData(getUnit());
-  speakEnglish(data.script, 0.92, data.title);
+els.lpPlay.addEventListener('click', () => {
+  stopSpeaking();
+  listeningPlayer.togglePlay();
+});
+els.lpPrev.addEventListener('click', () => listeningPlayer.prev());
+els.lpNext.addEventListener('click', () => listeningPlayer.next());
+els.lpLoop.addEventListener('click', () => listeningPlayer.toggleLoop());
+els.lpStop.addEventListener('click', () => listeningPlayer.stop());
+
+els.lpSeek.addEventListener('input', () => {
+  isSeeking = true;
+  els.lpCurrent.textContent = formatTime(Number(els.lpSeek.value));
+});
+els.lpSeek.addEventListener('change', () => {
+  isSeeking = false;
+  listeningPlayer.seekTo(Number(els.lpSeek.value));
 });
 
-els.listenPlaySlow.addEventListener('click', () => {
-  const data = getListeningData(getUnit());
-  speakEnglish(data.script, 0.78, `${data.title} (chậm)`);
+els.listenRateSelect.addEventListener('change', () => {
+  listeningPlayer.setRate(Number(els.listenRateSelect.value) || 0.92);
+  renderListeningSegments();
 });
 
 els.listenToggleClues.addEventListener('click', () => {
