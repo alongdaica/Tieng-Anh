@@ -1683,6 +1683,144 @@ kbd {
   color: #ffffff;
 }
 
+/* Lucian UX/UI Prompt #368 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#368 */
+.u368 {
+  --ux-ease: cubic-bezier(.2, .8, .2, 1);
+  --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
+  --ux-accent: #6a57f2;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 18px;
+  border-radius: 22px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+[data-theme='dark'] .u368 {
+  --ux-accent: #b7a4ff;
+}
+
+.u368-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.u368-hd > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+
+.u368-n {
+  display: inline-flex;
+  height: 16px;
+  overflow: hidden;
+  font: 700 12px/16px var(--font-mono);
+  color: var(--foreground);
+}
+
+.u368-n i {
+  display: block;
+  font-style: normal;
+  transition: transform .5s var(--ux-spring);
+}
+
+.u368-n2 {
+  font-family: var(--font-mono);
+  color: var(--muted-foreground);
+}
+
+.u368-off {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground-secondary);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.u368-off:hover {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+
+.u368-p {
+  position: relative;
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 16.5px;
+  line-height: 1.78;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+  outline: none;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.u368-para {
+  margin: 0;
+}
+
+.u368-p:focus-visible {
+  box-shadow: 0 0 0 2px var(--ux-accent);
+}
+
+.u368-s {
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity .45s var(--ux-ease), filter .45s var(--ux-ease), color .45s;
+}
+
+.u368.is-f .u368-s {
+  opacity: .25;
+  filter: blur(1.2px);
+}
+
+.u368.is-f .u368-s.on {
+  opacity: 1;
+  filter: none;
+}
+
+.u368-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 0;
+  border-radius: 4px;
+  background: var(--ux-accent);
+  opacity: 0;
+  transition: transform .55s var(--ux-spring), height .55s var(--ux-spring), opacity .3s;
+}
+
+.u368.is-f .u368-bar {
+  opacity: 1;
+}
+
+.u368-hint {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+}
+
 /* Responsive */
 @media (max-width: 640px) {
   .app-shell {

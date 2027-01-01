@@ -1,8 +1,8 @@
-import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=9';
-import { GRAMMAR_BANK } from './data/grammar-bank.js?v=9';
-import { LISTENING_BANK } from './data/listening-bank.js?v=9';
-import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=9';
-import { createListeningPlayer, formatTime } from './listening-player.js?v=9';
+import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=10';
+import { GRAMMAR_BANK } from './data/grammar-bank.js?v=10';
+import { LISTENING_BANK } from './data/listening-bank.js?v=10';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=10';
+import { createListeningPlayer, formatTime } from './listening-player.js?v=10';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 
@@ -164,9 +164,12 @@ const els = {
   // Reading
   readingTitle: document.getElementById('reading-title'),
   readingDoneBadge: document.getElementById('reading-done-badge'),
-  readingListen: document.getElementById('reading-listen'),
-  readingListenSlow: document.getElementById('reading-listen-slow'),
+  readingFocusRoot: document.getElementById('reading-focus-root'),
   readingPassage: document.getElementById('reading-passage'),
+  readingCounter: document.getElementById('u368-counter'),
+  readingTotal: document.getElementById('u368-total'),
+  readingToggleFocus: document.getElementById('u368-toggle'),
+  readingBar: document.getElementById('u368-bar'),
   readingQuestions: document.getElementById('reading-questions'),
   // Writing
   writingDoneBadge: document.getElementById('writing-done-badge'),
@@ -753,7 +756,37 @@ function renderSpeaking() {
   });
 }
 
-// 4. READING
+// 4. READING (Lucian UX/UI Prompt #368 Focus Reading Mode)
+let readingSpans = [];
+let readingCur = 0;
+let readingFocusOn = true;
+
+function placeReadingBar() {
+  if (!readingSpans.length || !els.readingBar || !els.readingPassage) return;
+  const s = readingSpans[readingCur];
+  if (!s) return;
+  const rects = s.getClientRects();
+  const pr = els.readingPassage.getBoundingClientRect();
+  if (!rects.length || !pr.height) return;
+  const k = els.readingPassage.offsetHeight / (pr.height || 1);
+  const top = (rects[0].top - pr.top) * k;
+  const bottom = (rects[rects.length - 1].bottom - pr.top) * k;
+  els.readingBar.style.transform = `translateY(${(top + 3).toFixed(1)}px)`;
+  els.readingBar.style.height = `${Math.max(8, bottom - top - 6).toFixed(1)}px`;
+}
+
+function setReadingSentence(idx) {
+  if (!readingSpans.length) return;
+  readingCur = Math.max(0, Math.min(readingSpans.length - 1, idx));
+  readingSpans.forEach((span, k) => {
+    span.classList.toggle('on', k === readingCur);
+  });
+  if (els.readingCounter) {
+    els.readingCounter.style.transform = `translateY(${-16 * readingCur}px)`;
+  }
+  placeReadingBar();
+}
+
 function renderReading() {
   const unit = getUnit();
   const done = getUnitProgress(unit.id).reading;
@@ -761,7 +794,50 @@ function renderReading() {
   els.readingTitle.textContent = unit.reading.title;
   els.readingDoneBadge.textContent = done ? '✓ Đã hoàn thành' : 'Chưa hoàn thành';
   els.readingDoneBadge.className = `badge ${done ? 'badge-success' : 'badge-muted'}`;
-  els.readingPassage.textContent = unit.reading.passage;
+
+  // Build paragraph + interactive sentence spans while keeping the sliding bar element
+  els.readingPassage.innerHTML = '';
+  els.readingPassage.appendChild(els.readingBar);
+
+  readingSpans = [];
+  const paragraphs = unit.reading.passage
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  paragraphs.forEach((paraText) => {
+    const pEl = document.createElement('p');
+    pEl.className = 'u368-para';
+    const sentences = paraText
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    sentences.forEach((sent, sIdx) => {
+      if (sIdx > 0) pEl.appendChild(document.createTextNode(' '));
+      const spanIdx = readingSpans.length;
+      const span = document.createElement('span');
+      span.className = 'u368-s';
+      span.textContent = sent;
+      span.addEventListener('pointerenter', () => setReadingSentence(spanIdx));
+      span.addEventListener('click', () => setReadingSentence(spanIdx));
+      pEl.appendChild(span);
+      readingSpans.push(span);
+    });
+    els.readingPassage.appendChild(pEl);
+  });
+
+  if (els.readingCounter) {
+    els.readingCounter.innerHTML = readingSpans
+      .map((_, i) => `<b style="display:block;font-weight:inherit">${i + 1}</b>`)
+      .join('');
+  }
+  if (els.readingTotal) {
+    els.readingTotal.textContent = ` / ${readingSpans.length}`;
+  }
+
+  readingCur = 0;
+  requestAnimationFrame(() => setReadingSentence(0));
 
   renderQuestionList(els.readingQuestions, unit.reading.questions, () => {
     markSkillDone(unit.id, 'reading', 20);
@@ -1160,15 +1236,24 @@ els.speakCompleteBtn.addEventListener('click', () => {
   els.speakDoneBadge.className = 'badge badge-success';
 });
 
-// Reading events
-els.readingListen.addEventListener('click', () => {
-  const unit = getUnit();
-  speakEnglish(unit.reading.passage, 0.95, unit.reading.title);
+// Reading events (Focus Mode #368)
+els.readingPassage.addEventListener('keydown', (e) => {
+  const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+  if (!d) return;
+  e.preventDefault();
+  setReadingSentence(readingCur + d);
 });
 
-els.readingListenSlow.addEventListener('click', () => {
-  const unit = getUnit();
-  speakEnglish(unit.reading.passage, 0.72, `${unit.reading.title} (chậm)`);
+els.readingToggleFocus.addEventListener('click', () => {
+  readingFocusOn = !readingFocusOn;
+  els.readingFocusRoot.classList.toggle('is-f', readingFocusOn);
+  els.readingToggleFocus.textContent = readingFocusOn ? 'Focus off' : 'Focus on';
+  els.readingToggleFocus.setAttribute('aria-pressed', String(!readingFocusOn));
+  if (readingFocusOn) requestAnimationFrame(placeReadingBar);
+});
+
+window.addEventListener('resize', () => {
+  if (state.mode === 'reading' && readingFocusOn) placeReadingBar();
 });
 
 // Writing events

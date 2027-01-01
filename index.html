@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
   <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
@@ -345,15 +345,17 @@
             <span id="reading-done-badge" class="badge badge-muted">Chưa hoàn thành</span>
           </div>
 
-          <div class="audio-bar">
-            <button id="reading-listen" class="btn btn-soft" type="button">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              Nghe đọc bài
-            </button>
-            <button id="reading-listen-slow" class="btn btn-ghost" type="button">Nghe chậm</button>
+          <!-- Lucian UX/UI Prompt #368 Focus Reading Mode -->
+          <div id="reading-focus-root" class="u368 is-f">
+            <div class="u368-hd">
+              <span>Reading mode · <span class="u368-n" aria-hidden="true"><i id="u368-counter"></i></span><span id="u368-total" class="u368-n2"> / 1</span></span>
+              <button id="u368-toggle" class="u368-off" type="button" aria-pressed="false">Focus off</button>
+            </div>
+            <div id="reading-passage" class="u368-p" tabindex="0" aria-label="Đoạn văn đọc hiểu, rê chuột hoặc nhấn mũi tên lên xuống để di chuyển từng câu">
+              <span id="u368-bar" class="u368-bar" aria-hidden="true"></span>
+            </div>
+            <p class="u368-hint">Rê chuột / chạm vào câu bất kỳ hoặc nhấn phím <kbd>↑</kbd> <kbd>↓</kbd> để tập trung đọc từng câu.</p>
           </div>
-
-          <article id="reading-passage" class="reading-passage"></article>
 
           <div class="divider"></div>
           <h4 class="sub-heading">Câu hỏi đọc hiểu</h4>
@@ -437,6 +439,6 @@
     </main>
   </div>
 
-  <script type="module" src="./src/app.js?v=9"></script>
+  <script type="module" src="./src/app.js?v=10"></script>
 </body>
 </html>
