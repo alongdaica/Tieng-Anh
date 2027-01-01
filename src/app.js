@@ -1,8 +1,9 @@
-import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=10';
-import { GRAMMAR_BANK } from './data/grammar-bank.js?v=10';
-import { LISTENING_BANK } from './data/listening-bank.js?v=10';
-import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=10';
-import { createListeningPlayer, formatTime } from './listening-player.js?v=10';
+import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=11';
+import { GRAMMAR_BANK } from './data/grammar-bank.js?v=11';
+import { LISTENING_BANK } from './data/listening-bank.js?v=11';
+import { SPEAKING_BANK } from './data/speaking-bank.js?v=11';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=11';
+import { createListeningPlayer, formatTime } from './listening-player.js?v=11';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 
@@ -155,6 +156,10 @@ const els = {
   dictNext: document.getElementById('dict-next'),
   // Speaking
   speakDoneBadge: document.getElementById('speak-done-badge'),
+  spImage: document.getElementById('sp-image'),
+  spImageLoading: document.getElementById('sp-image-loading'),
+  spCaption: document.getElementById('sp-caption'),
+  spShuffleImg: document.getElementById('sp-shuffle-img'),
   speakingPrompts: document.getElementById('speaking-prompts'),
   recTimer: document.getElementById('rec-timer'),
   recToggle: document.getElementById('rec-toggle'),
@@ -682,74 +687,101 @@ function normalizeText(str) {
     .trim();
 }
 
-// 3. SPEAKING
+// 3. SPEAKING (Photo Prompt + Questions below)
+let spRandomCount = 0;
+
+function loadSpeakingImage(url) {
+  if (!els.spImage) return;
+  els.spImage.classList.add('loading');
+  if (els.spImageLoading) els.spImageLoading.classList.remove('hidden');
+  els.spImage.onload = () => {
+    els.spImage.classList.remove('loading');
+    if (els.spImageLoading) els.spImageLoading.classList.add('hidden');
+  };
+  els.spImage.onerror = () => {
+    els.spImage.classList.remove('loading');
+    if (els.spImageLoading) els.spImageLoading.classList.add('hidden');
+  };
+  els.spImage.src = url;
+}
+
 function renderSpeaking() {
   const unit = getUnit();
   const done = getUnitProgress(unit.id).speaking;
+  const bank = SPEAKING_BANK[unit.id];
 
   els.speakDoneBadge.textContent = done ? '✓ Đã hoàn thành' : 'Chưa hoàn thành';
   els.speakDoneBadge.className = `badge ${done ? 'badge-success' : 'badge-muted'}`;
 
+  if (bank) {
+    loadSpeakingImage(bank.image);
+    if (els.spCaption) els.spCaption.textContent = bank.caption;
+  }
+
   els.speakingPrompts.innerHTML = '';
-  unit.speaking.forEach((task) => {
-    const card = document.createElement('div');
-    card.className = 'speak-card';
 
-    const title = document.createElement('h4');
-    title.textContent = task.title;
-    card.appendChild(title);
+  const card = document.createElement('div');
+  card.className = 'speak-card';
 
-    const p = document.createElement('p');
-    p.className = 'body-text';
-    p.textContent = task.prompt;
-    card.appendChild(p);
+  const title = document.createElement('h4');
+  title.textContent = 'Câu hỏi trả lời theo ảnh';
+  card.appendChild(title);
 
+  const qList = document.createElement('ol');
+  qList.className = 'sp-q-list';
+  const questions = bank?.questions || unit.speaking.map((t) => t.prompt);
+  questions.forEach((qText) => {
+    const li = document.createElement('li');
+    li.textContent = qText;
+    qList.appendChild(li);
+  });
+  card.appendChild(qList);
+
+  const phrases = bank?.phrases || unit.speaking[0]?.phrases || [];
+  if (phrases.length) {
     const chips = document.createElement('div');
     chips.className = 'phrase-chips';
-    task.phrases.forEach((ph) => {
+    phrases.forEach((ph) => {
       const span = document.createElement('span');
       span.className = 'phrase-chip';
       span.textContent = ph;
       chips.appendChild(span);
     });
     card.appendChild(chips);
+  }
 
+  const sampleText = bank?.sample || unit.speaking[0]?.sample || '';
+  if (sampleText) {
     const bar = document.createElement('div');
     bar.className = 'audio-bar';
 
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
     playBtn.className = 'btn btn-soft';
-    playBtn.textContent = '🔊 Nghe câu mẫu (Shadowing)';
-    playBtn.addEventListener('click', () => speakEnglish(task.sample, 0.95, task.title));
+    playBtn.textContent = 'Nghe câu trả lời mẫu';
+    playBtn.addEventListener('click', () => speakEnglish(sampleText, 0.92, `Unit ${unit.id} Speaking`));
     bar.appendChild(playBtn);
-
-    const slowBtn = document.createElement('button');
-    slowBtn.type = 'button';
-    slowBtn.className = 'btn btn-ghost';
-    slowBtn.textContent = '🐢 Nghe chậm';
-    slowBtn.addEventListener('click', () => speakEnglish(task.sample, 0.72, task.title));
-    bar.appendChild(slowBtn);
 
     const toggleBtn = document.createElement('button');
     toggleBtn.type = 'button';
     toggleBtn.className = 'btn btn-outline';
-    toggleBtn.textContent = '👁️ Hiện văn bản mẫu';
+    toggleBtn.textContent = 'Hiện câu trả lời mẫu';
 
     const sampleBox = document.createElement('div');
     sampleBox.className = 'sample-box hidden';
-    sampleBox.textContent = task.sample;
+    sampleBox.textContent = sampleText;
 
     toggleBtn.addEventListener('click', () => {
       const hidden = sampleBox.classList.toggle('hidden');
-      toggleBtn.textContent = hidden ? '👁️ Hiện văn bản mẫu' : '🙈 Ẩn văn bản mẫu';
+      toggleBtn.textContent = hidden ? 'Hiện câu trả lời mẫu' : 'Ẩn câu trả lời mẫu';
     });
     bar.appendChild(toggleBtn);
 
     card.appendChild(bar);
     card.appendChild(sampleBox);
-    els.speakingPrompts.appendChild(card);
-  });
+  }
+
+  els.speakingPrompts.appendChild(card);
 
   document.querySelectorAll('.speak-check').forEach((cb) => {
     cb.checked = done;
@@ -1228,6 +1260,15 @@ els.recToggle.addEventListener('click', () => {
     recorder.start();
   }
 });
+
+if (els.spShuffleImg) {
+  els.spShuffleImg.addEventListener('click', () => {
+    spRandomCount += 1;
+    const url = `https://picsum.photos/960/540?random=${Date.now()}_${spRandomCount}`;
+    loadSpeakingImage(url);
+    showToast('✓ Đã đổi sang ảnh ngẫu nhiên mới!');
+  });
+}
 
 els.speakCompleteBtn.addEventListener('click', () => {
   const unit = getUnit();
