@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Notch 2 — Luyện 4 Kỹ Năng Tiếng Anh</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">TN2</div>
+        <div>
+          <h1>Top Notch 2 — 4 Kỹ Năng</h1>
+          <p class="subtitle">Listening · Speaking · Reading · Writing (Units 1–10)</p>
+        </div>
+      </div>
+
+      <div class="topbar-stats">
+        <button id="global-stop-audio" class="btn btn-danger-soft hidden" type="button">⏹ Dừng đọc</button>
+        <div class="stat-pill" title="Điểm kinh nghiệm">
+          <span class="stat-label">XP</span>
+          <strong id="stat-xp">0</strong>
+        </div>
+        <div class="stat-pill" title="Tiến độ hoàn thành 4 kỹ năng">
+          <span class="stat-label">4 Kỹ năng</span>
+          <strong id="stat-skills">0/40</strong>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Chuyển giao diện sáng tối" title="Chuyển giao diện sáng/tối">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Unit Selector Strip -->
+    <section class="unit-strip-wrap" aria-label="Chọn bài học Top Notch 2">
+      <div id="unit-pills" class="unit-pills"></div>
+    </section>
+
+    <!-- Active Unit Overview Banner -->
+    <section class="unit-banner card" aria-label="Thông tin bài học hiện tại">
+      <div class="unit-banner-main">
+        <div class="unit-title-row">
+          <span id="unit-badge" class="badge badge-accent">Unit 1 · B1</span>
+          <h2 id="unit-title">Getting Acquainted</h2>
+        </div>
+        <p id="unit-vi-title" class="unit-vi-title">Làm quen &amp; Văn hóa giao tiếp</p>
+        <div id="unit-goals" class="goals-list"></div>
+      </div>
+      <div class="unit-skill-badges" id="unit-skill-badges"></div>
+    </section>
+
+    <!-- Mode Tabs -->
+    <nav class="mode-tabs" role="tablist" aria-label="Chế độ luyện tập">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-mode="vocab">📚 Từ vựng &amp; Ngữ pháp</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="listening">🎧 Listening</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="speaking">🗣️ Speaking</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="reading">📖 Reading</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="writing">✍️ Writing</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="plan">🗺️ Lộ trình</button>
+    </nav>
+
+    <main class="stage">
+      <!-- 1. VOCAB & GRAMMAR -->
+      <section id="view-vocab" class="view active" aria-label="Từ vựng và Ngữ pháp">
+        <div class="split-stack">
+          <div>
+            <div class="section-head">
+              <h3>Flashcard từ vựng trọng tâm</h3>
+              <div class="flashcard-meta">
+                <span id="fc-counter" class="badge">1 / 8</span>
+                <span id="fc-status" class="badge badge-muted">Chưa thuộc</span>
+              </div>
+            </div>
+
+            <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Lật thẻ từ vựng">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <span id="fc-pos" class="pos-tag">verb</span>
+                  <h2 id="fc-word" class="word-display">—</h2>
+                  <p id="fc-phonetic" class="phonetic"></p>
+                  <div class="audio-actions">
+                    <button id="fc-speak" class="btn btn-soft" type="button">🔊 Nghe phát âm</button>
+                    <button id="fc-speak-slow" class="btn btn-ghost" type="button">🐢 Nghe chậm</button>
+                  </div>
+                  <p class="flip-hint">Nhấn vào thẻ hoặc phím Space để xem nghĩa</p>
+                </div>
+
+                <div class="flashcard-face flashcard-back">
+                  <span class="pos-tag">Nghĩa tiếng Việt</span>
+                  <h2 id="fc-meaning" class="meaning-display">—</h2>
+                  <div class="example-box">
+                    <p id="fc-example" class="example-en"></p>
+                  </div>
+                  <button id="fc-speak-example" class="btn btn-soft" type="button">🔊 Nghe câu ví dụ</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard-controls">
+              <button id="fc-prev" class="btn btn-outline" type="button">← Trước</button>
+              <button id="fc-toggle-master" class="btn btn-success" type="button">✓ Đánh dấu đã thuộc</button>
+              <button id="fc-next" class="btn btn-primary" type="button">Tiếp theo →</button>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <div class="section-head">
+              <h3 id="grammar-title">Ngữ pháp trọng tâm</h3>
+              <span class="badge badge-accent">Grammar Focus</span>
+            </div>
+            <p id="grammar-summary" class="body-text"></p>
+            <ul id="grammar-examples" class="example-list"></ul>
+
+            <div class="divider"></div>
+            <h4 class="sub-heading">Bài tập ngữ pháp nhanh</h4>
+            <div id="grammar-quiz" class="quiz-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. LISTENING -->
+      <section id="view-listening" class="view" aria-label="Luyện Listening">
+        <div class="split-stack">
+          <div class="card panel">
+            <div class="section-head">
+              <div>
+                <span class="badge badge-accent">Listening Comprehension</span>
+                <h3 id="listen-dialogue-title" class="panel-title">—</h3>
+              </div>
+              <span id="listen-done-badge" class="badge badge-muted">Chưa hoàn thành</span>
+            </div>
+
+            <p class="body-text">Nghe đoạn hội thoại 1–2 lần trước khi mở transcript, sau đó trả lời các câu hỏi bên dưới.</p>
+
+            <div class="audio-bar">
+              <button id="listen-play-normal" class="btn btn-primary" type="button">🔊 Nghe hội thoại (1.0x)</button>
+              <button id="listen-play-slow" class="btn btn-outline" type="button">🐢 Nghe chậm (0.75x)</button>
+              <button id="listen-toggle-script" class="btn btn-ghost" type="button">👁️ Hiện Script</button>
+            </div>
+
+            <div id="listen-script-box" class="script-box hidden"></div>
+
+            <div id="listen-questions" class="quiz-stack"></div>
+          </div>
+
+          <div class="card panel">
+            <div class="section-head">
+              <div>
+                <span class="badge badge-accent">Dictation</span>
+                <h3 class="panel-title">Nghe chép chính tả câu mẫu</h3>
+              </div>
+              <span id="dictation-counter" class="badge">Câu 1 / 3</span>
+            </div>
+
+            <div class="audio-bar">
+              <button id="dict-play" class="btn btn-primary" type="button">🔊 Nghe câu</button>
+              <button id="dict-slow" class="btn btn-outline" type="button">🐢 Nghe chậm</button>
+              <button id="dict-hint" class="btn btn-ghost" type="button">💡 Gợi ý từ</button>
+            </div>
+
+            <p id="dict-hint-text" class="hint-text hidden"></p>
+
+            <form id="dict-form" class="listen-form" autocomplete="off">
+              <input id="dict-input" type="text" class="text-input" placeholder="Gõ lại câu tiếng Anh bạn nghe được..." required />
+              <button type="submit" class="btn btn-success">Kiểm tra</button>
+            </form>
+
+            <div id="dict-feedback" class="feedback-box hidden" aria-live="polite"></div>
+
+            <div class="panel-footer">
+              <button id="dict-next" class="btn btn-outline" type="button">Câu tiếp theo →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SPEAKING -->
+      <section id="view-speaking" class="view" aria-label="Luyện Speaking">
+        <div class="card panel">
+          <div class="section-head">
+            <div>
+              <span class="badge badge-accent">Speaking Practice</span>
+              <h3 class="panel-title">Luyện nói &amp; Shadowing theo tình huống Unit</h3>
+            </div>
+            <span id="speak-done-badge" class="badge badge-muted">Chưa hoàn thành</span>
+          </div>
+
+          <div id="speaking-prompts" class="speaking-list"></div>
+
+          <div class="recorder-box">
+            <div class="recorder-head">
+              <div>
+                <h4>🎙️ Phòng thu luyện nói (Thu âm &amp; tự nghe lại)</h4>
+                <p class="muted-small">Bấm bắt đầu để nói câu trả lời của bạn, sau đó nghe lại để kiểm tra ngữ điệu và phát âm.</p>
+              </div>
+              <span id="rec-timer" class="badge">00:00</span>
+            </div>
+
+            <div class="audio-bar">
+              <button id="rec-toggle" class="btn btn-primary" type="button">🎙️ Bắt đầu thu âm</button>
+              <audio id="rec-playback" class="rec-audio hidden" controls></audio>
+            </div>
+            <p id="rec-error" class="error-note hidden"></p>
+
+            <div class="checklist-box">
+              <p class="sub-heading">Tự đánh giá trước khi hoàn thành:</p>
+              <label class="check-item"><input type="checkbox" class="speak-check" /> Đã nghe và nhại lại câu mẫu (Shadowing)</label>
+              <label class="check-item"><input type="checkbox" class="speak-check" /> Đã dùng ít nhất 2 mẫu câu / từ vựng của Unit</label>
+              <label class="check-item"><input type="checkbox" class="speak-check" /> Đã nói trọn vẹn ý tưởng trong 30–60 giây</label>
+            </div>
+
+            <div class="panel-footer">
+              <button id="speak-complete-btn" class="btn btn-success" type="button">✓ Đánh dấu hoàn thành Speaking (+20 XP)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. READING -->
+      <section id="view-reading" class="view" aria-label="Luyện Reading">
+        <div class="card panel">
+          <div class="section-head">
+            <div>
+              <span class="badge badge-accent">Reading Comprehension</span>
+              <h3 id="reading-title" class="panel-title">—</h3>
+            </div>
+            <span id="reading-done-badge" class="badge badge-muted">Chưa hoàn thành</span>
+          </div>
+
+          <div class="audio-bar">
+            <button id="reading-listen" class="btn btn-soft" type="button">🔊 Nghe đọc bài</button>
+            <button id="reading-listen-slow" class="btn btn-ghost" type="button">🐢 Nghe chậm</button>
+          </div>
+
+          <article id="reading-passage" class="reading-passage"></article>
+
+          <div class="divider"></div>
+          <h4 class="sub-heading">Câu hỏi đọc hiểu</h4>
+          <div id="reading-questions" class="quiz-stack"></div>
+        </div>
+      </section>
+
+      <!-- 5. WRITING -->
+      <section id="view-writing" class="view" aria-label="Luyện Writing">
+        <div class="card panel">
+          <div class="section-head">
+            <div>
+              <span class="badge badge-accent">Writing Task &amp; Booster</span>
+              <h3 class="panel-title">Thực hành viết theo chuẩn Top Notch 2</h3>
+            </div>
+            <span id="writing-done-badge" class="badge badge-muted">Chưa hoàn thành</span>
+          </div>
+
+          <div class="writing-prompt-box">
+            <p id="writing-task" class="writing-task"></p>
+            <p id="writing-booster" class="writing-booster"></p>
+          </div>
+
+          <div class="keywords-row">
+            <span class="muted-small">Từ khóa gợi ý cần xuất hiện:</span>
+            <div id="writing-keywords" class="keyword-chips"></div>
+          </div>
+
+          <textarea
+            id="writing-editor"
+            class="writing-editor"
+            rows="8"
+            placeholder="Viết bài tiếng Anh của bạn tại đây... Bản nháp được tự động lưu theo từng Unit."
+          ></textarea>
+
+          <div class="writing-meta">
+            <span id="writing-word-count">0 / 100 từ</span>
+            <div class="writing-actions">
+              <button id="writing-toggle-model" class="btn btn-outline" type="button">📄 Xem bài mẫu</button>
+              <button id="writing-check" class="btn btn-primary" type="button">✓ Chấm &amp; Kiểm tra bài viết</button>
+            </div>
+          </div>
+
+          <div id="writing-feedback" class="feedback-box hidden" aria-live="polite"></div>
+
+          <div id="writing-model-box" class="model-box hidden">
+            <div class="section-head">
+              <h4>Bài viết mẫu tham khảo</h4>
+              <button id="writing-listen-model" class="btn btn-soft" type="button">🔊 Nghe đọc bài mẫu</button>
+            </div>
+            <p id="writing-model-text" class="body-text pre-line"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. STUDY PLAN & PROGRESS -->
+      <section id="view-plan" class="view" aria-label="Lộ trình học Top Notch 2">
+        <div class="split-stack">
+          <div class="card panel">
+            <div class="section-head">
+              <div>
+                <span class="badge badge-accent">Tiến độ tổng quan</span>
+                <h3 class="panel-title">Thống kê 4 kỹ năng Top Notch 2</h3>
+              </div>
+              <span class="badge badge-success">Nền tảng: Đã học xong ENT104 (Top Notch 1)</span>
+            </div>
+            <div id="skill-bars" class="skill-bars"></div>
+          </div>
+
+          <div class="card panel">
+            <div class="section-head">
+              <div>
+                <span class="badge badge-accent">Lộ trình 5 tuần (2 Unit / tuần)</span>
+                <h3 class="panel-title">Kế hoạch tự học 60 phút mỗi ngày</h3>
+              </div>
+            </div>
+            <div id="study-roadmap" class="roadmap-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
