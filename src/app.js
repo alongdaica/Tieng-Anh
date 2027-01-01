@@ -1,10 +1,10 @@
-import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=22';
-import { GRAMMAR_BANK } from './data/grammar-bank.js?v=22';
-import { LISTENING_BANK } from './data/listening-bank.js?v=22';
-import { SPEAKING_BANK } from './data/speaking-bank.js?v=22';
-import { READING_BANK } from './data/reading-bank.js?v=22';
-import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=22';
-import { createListeningPlayer, formatTime } from './listening-player.js?v=22';
+import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=23';
+import { GRAMMAR_BANK } from './data/grammar-bank.js?v=23';
+import { LISTENING_BANK } from './data/listening-bank.js?v=23';
+import { SPEAKING_BANK } from './data/speaking-bank.js?v=23';
+import { READING_BANK } from './data/reading-bank.js?v=23';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=23';
+import { createListeningPlayer, formatTime } from './listening-player.js?v=23';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 

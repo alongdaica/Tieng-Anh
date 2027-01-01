@@ -1920,17 +1920,25 @@ kbd {
 }
 
 .aifx-bg-host::before {
-  background-image: url('./assets/bg-light.png?v=22');
+  background-image:
+    radial-gradient(60% 50% at 15% 15%, rgba(16, 185, 129, 0.22), transparent 60%),
+    radial-gradient(55% 45% at 88% 20%, rgba(27, 110, 243, 0.22), transparent 62%),
+    radial-gradient(50% 45% at 75% 88%, rgba(14, 165, 233, 0.16), transparent 60%),
+    url('./assets/bg-light.png?v=23');
   opacity: 1;
 }
 
 .aifx-bg-host::after {
-  background-image: url('./assets/bg-dark.jpg?v=22');
+  background-image:
+    radial-gradient(55% 48% at 18% 12%, rgba(16, 185, 129, 0.26), transparent 60%),
+    radial-gradient(55% 45% at 86% 22%, rgba(56, 139, 255, 0.28), transparent 62%),
+    radial-gradient(50% 45% at 70% 90%, rgba(6, 182, 212, 0.18), transparent 60%),
+    url('./assets/bg-dark.jpg?v=23');
   opacity: 0;
 }
 
 [data-theme='dark'] .aifx-bg-host {
-  background-color: #111111;
+  background-color: #0b1016;
 }
 
 [data-theme='dark'] .aifx-bg-host::before {
@@ -1946,21 +1954,221 @@ kbd {
   z-index: 1;
 }
 
-/* Subtle frosted surface so background waves stay visible while keeping text crisp */
+/* ==========================================================================
+   Liquid Glass Layer — Frosted Glass, Glossy Highlights, Green & Blue Glow
+   (Preserves Be Vietnam Pro font + static white/black topographic backgrounds)
+   ========================================================================== */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-outer: rgba(15, 23, 42, 0.08);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(16, 185, 129, 0.08);
+  --glass-shadow: 0 12px 32px -14px rgba(15, 45, 75, 0.18), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --liquid-grad: linear-gradient(135deg, #1b6ef3 0%, #0ea5e9 48%, #10b981 100%);
+  --liquid-grad-hover: linear-gradient(135deg, #1558cc 0%, #0284c7 48%, #059669 100%);
+  --liquid-glow: 0 10px 24px -10px rgba(16, 185, 129, 0.5), 0 4px 12px -4px rgba(27, 110, 243, 0.35);
+}
+
+[data-theme='dark'] {
+  --glass-bg: rgba(16, 24, 34, 0.56);
+  --glass-bg-strong: rgba(20, 30, 44, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border-outer: rgba(0, 0, 0, 0.35);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(16, 185, 129, 0.12);
+  --glass-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.32);
+  --liquid-grad: linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #10b981 100%);
+  --liquid-grad-hover: linear-gradient(135deg, #60a5fa 0%, #22d3ee 50%, #34d399 100%);
+  --liquid-glow: 0 10px 28px -10px rgba(16, 185, 129, 0.48), 0 4px 14px -4px rgba(59, 130, 246, 0.42);
+}
+
+/* Header & Brand */
+.topbar {
+  border-bottom-color: rgba(100, 116, 139, 0.18);
+}
+
+.brand-mark {
+  background: var(--liquid-grad);
+  border-radius: 14px;
+  box-shadow: var(--liquid-glow), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+/* Frosted Glass Cards, Banner, Flashcard, Reading Focus */
 .card,
 .unit-banner,
 .flashcard-face,
 .u368 {
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
 }
 
 [data-theme='dark'] .card,
 [data-theme='dark'] .unit-banner,
 [data-theme='dark'] .flashcard-face,
 [data-theme='dark'] .u368 {
-  background: rgba(15, 18, 26, 0.8);
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+/* Frosted Stat Pills & Unit Pills */
+.stat-pill,
+.unit-pill {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: var(--glass-highlight), 0 6px 16px -10px rgba(15, 23, 42, 0.22);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.unit-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--glass-highlight), 0 10px 22px -12px rgba(27, 110, 243, 0.35);
+}
+
+.unit-pill.active {
+  background: var(--liquid-grad);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  box-shadow: var(--liquid-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Segmented Liquid Glass Tabs */
+.mode-tabs {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 5px;
+  gap: 4px;
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+}
+
+.tab-btn {
+  border-bottom: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.tab-btn:hover {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.tab-btn.active {
+  background: var(--liquid-grad);
+  color: #ffffff;
+  box-shadow: var(--liquid-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Frosted Glass Buttons & Glossy Primary */
+.btn {
+  border-radius: 999px;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--liquid-grad);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+  box-shadow: var(--liquid-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-primary:hover {
+  background: var(--liquid-grad-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--liquid-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-outline,
+.btn-soft {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 4px 12px -8px rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(14px) saturate(155%);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+}
+
+.btn-outline:hover,
+.btn-soft:hover {
+  border-color: rgba(16, 185, 129, 0.38);
+  box-shadow: var(--glass-highlight), 0 8px 18px -10px rgba(27, 110, 243, 0.3);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.12));
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Badges & Inner Surfaces */
+.badge,
+.goal-chip {
+  border-radius: 999px;
+}
+
+.badge-hero,
+.badge-accent {
+  background: linear-gradient(135deg, rgba(27, 110, 243, 0.14), rgba(16, 185, 129, 0.12));
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+[data-theme='dark'] .badge-hero,
+[data-theme='dark'] .badge-accent {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(16, 185, 129, 0.18));
+  border-color: rgba(56, 189, 248, 0.36);
+}
+
+.grammar-summary-box,
+.example-box,
+.goal-chip {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.52);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+[data-theme='dark'] .grammar-summary-box,
+[data-theme='dark'] .example-box,
+[data-theme='dark'] .goal-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.goal-chip {
+  border-radius: 999px;
+}
+
+/* Grammar Batch Pills & Quiz Options */
+.batch-btn,
+.q-opt {
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 140ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.batch-btn.active {
+  background: var(--liquid-grad);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+  box-shadow: var(--liquid-glow), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.q-opt:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(14, 165, 233, 0.45);
 }
 
 /* Responsive */
