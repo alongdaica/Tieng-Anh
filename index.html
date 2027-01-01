@@ -7,13 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=15" />
+  <link rel="stylesheet" href="./styles.css?v=16" />
 </head>
 <body>
-  <!-- Animated Liquid Metal Background (auto-switches with Light/Dark theme) -->
+  <!-- Custom Liquid Metal Animated Background (zero watermark, auto Light/Dark) -->
   <div class="aifx-bg-host" aria-hidden="true">
-    <div class="aifx-layer aifx-layer-light" data-aifx="liquid-metal" data-aifx-colors="#edf1f7,#cfd9e8,#ffffff"></div>
-    <div class="aifx-layer aifx-layer-dark" data-aifx="liquid-metal" data-aifx-colors="#0d1322,#5a6b8c,#dfe7f2"></div>
+    <canvas id="liquid-bg-canvas" class="liquid-bg-canvas"></canvas>
   </div>
 
   <div class="app-shell">
@@ -449,7 +448,6 @@
     </main>
   </div>
 
-  <script src="https://cdn.aidesigner.ai/effects/runtime/v1.js" defer></script>
-  <script type="module" src="./src/app.js?v=15"></script>
+  <script type="module" src="./src/app.js?v=16"></script>
 </body>
 </html>

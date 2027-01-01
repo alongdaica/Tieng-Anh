@@ -1897,7 +1897,7 @@ kbd {
   font-weight: 700;
 }
 
-/* Animated Liquid Metal Background (Light/Dark cross-fade) */
+/* Custom Liquid Metal Canvas Background (zero watermark, Light/Dark adaptive) */
 .aifx-bg-host {
   position: fixed;
   inset: 0;
@@ -1907,29 +1907,10 @@ kbd {
   background: var(--bg);
 }
 
-.aifx-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: opacity 450ms cubic-bezier(.2, .8, .2, 1);
-}
-
-.aifx-layer-light {
-  opacity: 1;
-  background: linear-gradient(135deg, #edf1f7 0%, #dce4f0 50%, #f7f9fc 100%);
-}
-
-.aifx-layer-dark {
-  opacity: 0;
-  background: linear-gradient(135deg, #0b1020 0%, #152038 55%, #0d1322 100%);
-}
-
-[data-theme='dark'] .aifx-layer-light {
-  opacity: 0;
-}
-
-[data-theme='dark'] .aifx-layer-dark {
-  opacity: 1;
+.liquid-bg-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .app-shell {
