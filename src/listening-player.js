@@ -1,4 +1,4 @@
-import { getEnglishVoices, getPreferredVoiceURI, showToast } from './audio.js?v=18';
+import { getEnglishVoices, getPreferredVoiceURI, showToast } from './audio.js?v=19';
 
 function splitTextToSentences(script) {
   const lines = String(script || '')

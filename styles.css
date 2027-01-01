@@ -1904,13 +1904,18 @@ kbd {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: var(--bg);
+  background: linear-gradient(135deg, #e7edf6 0%, #d4dfee 50%, #f5f7fb 100%);
+}
+
+[data-theme='dark'] .aifx-bg-host {
+  background: linear-gradient(135deg, #0b1020 0%, #16223a 55%, #0d1322 100%);
 }
 
 .liquid-bg-canvas {
   width: 100%;
   height: 100%;
   display: block;
+  background: transparent;
 }
 
 .app-shell {
