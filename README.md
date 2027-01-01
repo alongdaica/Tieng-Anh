@@ -1,7 +1,8 @@
 # Top Notch 2 — Web Luyện 4 Kỹ Năng Tiếng Anh
 
-> 📌 **Link truy cập nhanh (Đã ghim):** http://localhost:3000  
-> ⚡ **Mở nhanh bằng 1 cú nhấp:** Chạy tệp `Mo-Web-Tieng-Anh.bat` (tự bật máy chủ & mở trình duyệt) hoặc mở shortcut `Top Notch 2 - Hoc Tieng Anh.url` trong thư mục dự án.
+> 🌐 **Link công khai (GitHub Pages):** https://alongdaica.github.io/Tieng-Anh/  
+> 📌 **Link chạy cục bộ (máy cá nhân):** http://localhost:3000  
+> ⚡ **Mở nhanh bản cục bộ:** Chạy tệp `Mo-Web-Tieng-Anh.bat` (tự bật máy chủ & mở trình duyệt) trong thư mục dự án.
 
 Ứng dụng web luyện tập **Listening · Speaking · Reading · Writing** bám sát 10 Unit của giáo trình **Top Notch 2 (3rd Edition)**, dành cho người học đã hoàn thành nền tảng ENT104 (Top Notch 1).
 

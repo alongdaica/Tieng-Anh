@@ -1,4 +1,5 @@
 import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js';
+import { GRAMMAR_BANK } from './data/grammar-bank.js';
 import { createVoiceRecorder, onPlaybackChange, showToast, speakEnglish, stopSpeaking } from './audio.js';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
@@ -22,6 +23,8 @@ const state = {
   masteredWords: new Set(saved?.masteredWords ?? []),
   // skillProgress[unitId] = { listening: bool, speaking: bool, reading: bool, writing: bool }
   skillProgress: saved?.skillProgress ?? {},
+  grammarAnswers: saved?.grammarAnswers ?? {},
+  grammarBatch: 0, // 0..4 => batches of 10, -1 => all 50
   writingDrafts: saved?.writingDrafts ?? {},
   fcIndex: 0,
   dictIndex: 0,
@@ -37,6 +40,7 @@ function saveState() {
         theme: state.theme,
         masteredWords: [...state.masteredWords],
         skillProgress: state.skillProgress,
+        grammarAnswers: state.grammarAnswers,
         writingDrafts: state.writingDrafts,
       })
     );
@@ -109,6 +113,9 @@ const els = {
   grammarTitle: document.getElementById('grammar-title'),
   grammarSummary: document.getElementById('grammar-summary'),
   grammarExamples: document.getElementById('grammar-examples'),
+  grammarBatchTabs: document.getElementById('grammar-batch-tabs'),
+  grammarProgressBadge: document.getElementById('grammar-progress-badge'),
+  grammarResetBtn: document.getElementById('grammar-reset-btn'),
   grammarQuiz: document.getElementById('grammar-quiz'),
   // Listening
   listenDialogueTitle: document.getElementById('listen-dialogue-title'),
@@ -240,6 +247,7 @@ function selectUnit(unitId) {
   state.unitId = unitId;
   state.fcIndex = 0;
   state.dictIndex = 0;
+  state.grammarBatch = 0;
   saveState();
   renderHeaderAndUnits();
   renderActiveView();
@@ -352,6 +360,130 @@ function renderFlashcard() {
   els.fcToggleMaster.className = `btn ${mastered ? 'btn-outline' : 'btn-success'}`;
 }
 
+function getGrammarQuestions(unit) {
+  return GRAMMAR_BANK[unit.id] || unit.grammar.questions;
+}
+
+function getGrammarBatchRange(total) {
+  if (state.grammarBatch === -1) return [0, total];
+  const start = state.grammarBatch * 10;
+  return [start, Math.min(start + 10, total)];
+}
+
+function updateGrammarProgressBadge(unit, questions) {
+  const answers = state.grammarAnswers[unit.id] || {};
+  let done = 0;
+  let correct = 0;
+  questions.forEach((q, idx) => {
+    if (answers[idx] !== undefined) {
+      done += 1;
+      if (answers[idx] === q.answer) correct += 1;
+    }
+  });
+  els.grammarProgressBadge.textContent = `Đã làm: ${done}/${questions.length} · Đúng: ${correct}`;
+}
+
+function renderGrammarBatchTabs(unit, questions) {
+  const batchCount = Math.ceil(questions.length / 10);
+  els.grammarBatchTabs.innerHTML = '';
+
+  const makeBtn = (label, value) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `batch-btn${state.grammarBatch === value ? ' active' : ''}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(state.grammarBatch === value));
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      state.grammarBatch = value;
+      renderGrammarQuiz(unit);
+    });
+    return btn;
+  };
+
+  for (let i = 0; i < batchCount; i += 1) {
+    const start = i * 10 + 1;
+    const end = Math.min((i + 1) * 10, questions.length);
+    els.grammarBatchTabs.appendChild(makeBtn(`Câu ${start}–${end}`, i));
+  }
+  els.grammarBatchTabs.appendChild(makeBtn(`Tất cả (${questions.length})`, -1));
+}
+
+function renderGrammarQuiz(unit) {
+  const questions = getGrammarQuestions(unit);
+  if (!state.grammarAnswers[unit.id]) state.grammarAnswers[unit.id] = {};
+  const savedAns = state.grammarAnswers[unit.id];
+
+  renderGrammarBatchTabs(unit, questions);
+  updateGrammarProgressBadge(unit, questions);
+
+  const [start, end] = getGrammarBatchRange(questions.length);
+  els.grammarQuiz.innerHTML = '';
+
+  for (let qIdx = start; qIdx < end; qIdx += 1) {
+    const item = questions[qIdx];
+    const card = document.createElement('div');
+    card.className = 'q-card';
+
+    const prompt = document.createElement('p');
+    prompt.className = 'q-prompt';
+    prompt.textContent = `${qIdx + 1}. ${item.q}`;
+    card.appendChild(prompt);
+
+    const optWrap = document.createElement('div');
+    optWrap.className = 'q-options';
+
+    const explain = document.createElement('p');
+    explain.className = 'q-explain hidden';
+
+    const prevChoice = savedAns[qIdx];
+    const alreadyDone = prevChoice !== undefined;
+
+    item.options.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.textContent = optText;
+
+      if (alreadyDone) {
+        btn.disabled = true;
+        if (oIdx === item.answer) btn.classList.add('correct');
+        else if (oIdx === prevChoice && prevChoice !== item.answer) btn.classList.add('wrong');
+      }
+
+      btn.addEventListener('click', () => {
+        if (savedAns[qIdx] !== undefined) return;
+        savedAns[qIdx] = oIdx;
+        saveState();
+
+        const siblings = optWrap.querySelectorAll('.option-btn');
+        siblings.forEach((b, i) => {
+          b.disabled = true;
+          if (i === item.answer) b.classList.add('correct');
+          else if (i === oIdx && oIdx !== item.answer) b.classList.add('wrong');
+        });
+
+        const isCorrect = oIdx === item.answer;
+        if (isCorrect) addXp(10);
+        explain.textContent = `${isCorrect ? '✓ Chính xác (+10 XP): ' : '✗ Chưa đúng: '}${item.explain}`;
+        explain.classList.remove('hidden');
+        updateGrammarProgressBadge(unit, questions);
+      });
+      optWrap.appendChild(btn);
+    });
+
+    if (alreadyDone) {
+      const isCorrect = prevChoice === item.answer;
+      explain.textContent = `${isCorrect ? '✓ Chính xác: ' : '✗ Chưa đúng: '}${item.explain}`;
+      explain.classList.remove('hidden');
+    }
+
+    card.appendChild(optWrap);
+    card.appendChild(explain);
+    els.grammarQuiz.appendChild(card);
+  }
+}
+
 function renderVocabAndGrammar() {
   renderFlashcard();
   const unit = getUnit();
@@ -365,7 +497,7 @@ function renderVocabAndGrammar() {
     els.grammarExamples.appendChild(li);
   }
 
-  renderQuestionList(els.grammarQuiz, unit.grammar.questions);
+  renderGrammarQuiz(unit);
 }
 
 // 2. LISTENING
@@ -634,6 +766,19 @@ onPlaybackChange((isPlaying) => {
 });
 
 els.stopAudioBtn.addEventListener('click', stopSpeaking);
+
+els.grammarResetBtn.addEventListener('click', () => {
+  const unit = getUnit();
+  const questions = getGrammarQuestions(unit);
+  if (!state.grammarAnswers[unit.id]) return;
+  const [start, end] = getGrammarBatchRange(questions.length);
+  for (let i = start; i < end; i += 1) {
+    delete state.grammarAnswers[unit.id][i];
+  }
+  saveState();
+  renderGrammarQuiz(unit);
+  showToast('↺ Đã đặt lại câu trả lời cho đợt hiện tại.');
+});
 
 els.themeToggle.addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';

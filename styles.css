@@ -926,6 +926,49 @@ body {
   display: none !important;
 }
 
+/* Grammar Batch Selector */
+.grammar-quiz-head {
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.grammar-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.batch-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.batch-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.batch-btn:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.batch-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
 .audio-toast {
   position: fixed;
   bottom: 22px;
