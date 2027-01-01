@@ -1906,25 +1906,47 @@ kbd {
   font-weight: 700;
 }
 
-/* Custom Liquid Metal Canvas Background (zero watermark, Light/Dark adaptive) */
+/* Static Topographic Background (Light: white / Dark: black, smooth crossfade) */
 .aifx-bg-host {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: linear-gradient(135deg, #e7edf6 0%, #d4dfee 50%, #f5f7fb 100%);
+  background-color: #f4f4f4;
+}
+
+.aifx-bg-host::before,
+.aifx-bg-host::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: opacity 0.35s ease;
+}
+
+.aifx-bg-host::before {
+  background-image: url('./assets/bg-light.png?v=21');
+  opacity: 1;
+}
+
+.aifx-bg-host::after {
+  background-image: url('./assets/bg-dark.jpg?v=21');
+  opacity: 0;
 }
 
 [data-theme='dark'] .aifx-bg-host {
-  background: linear-gradient(135deg, #0b1020 0%, #16223a 55%, #0d1322 100%);
+  background-color: #111111;
 }
 
-.liquid-bg-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  background: transparent;
+[data-theme='dark'] .aifx-bg-host::before {
+  opacity: 0;
+}
+
+[data-theme='dark'] .aifx-bg-host::after {
+  opacity: 1;
 }
 
 .app-shell {
@@ -1932,21 +1954,21 @@ kbd {
   z-index: 1;
 }
 
-/* Subtle frosted surface so liquid-metal breathes visibly without hurting readability */
+/* Subtle frosted surface so background waves stay visible while keeping text crisp */
 .card,
 .unit-banner,
 .flashcard-face,
 .u368 {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 [data-theme='dark'] .card,
 [data-theme='dark'] .unit-banner,
 [data-theme='dark'] .flashcard-face,
 [data-theme='dark'] .u368 {
-  background: rgba(13, 19, 34, 0.72);
+  background: rgba(15, 18, 26, 0.8);
 }
 
 /* Responsive */
