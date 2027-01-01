@@ -1,140 +1,198 @@
-// Original 60fps Liquid Metal flowing chrome/mercury canvas background
-// Theme-adaptive (soft pearl silver in Light, deep slate chrome in Dark). Zero watermarks.
+// Original WebGL GLSL Liquid Metal Fragment Shader (domain-warped FBM molten chrome)
+// Zero external dependencies, zero watermarks, instant Light/Dark palette morphing.
+
+const VERTEX_SRC = `
+attribute vec2 a_pos;
+void main() {
+  gl_Position = vec4(a_pos, 0.0, 1.0);
+}
+`;
+
+const FRAGMENT_SRC = `
+precision highp float;
+
+uniform vec2 u_res;
+uniform float u_time;
+uniform vec3 u_c0;
+uniform vec3 u_c1;
+uniform vec3 u_c2;
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+  for (int i = 0; i < 5; i++) {
+    v += a * noise(p);
+    p = rot * p * 2.02;
+    a *= 0.5;
+  }
+  return v;
+}
+
+float surfaceHeight(vec2 uv, float t) {
+  vec2 q = vec2(
+    fbm(uv + vec2(t * 0.14, -t * 0.10)),
+    fbm(uv + vec2(5.2 - t * 0.11, 1.3 + t * 0.13))
+  );
+  vec2 r = vec2(
+    fbm(uv + 2.4 * q + vec2(1.7 + t * 0.09, 9.2 - t * 0.08)),
+    fbm(uv + 2.4 * q + vec2(8.3 - t * 0.07, 2.8 + t * 0.10))
+  );
+  return fbm(uv + 2.2 * r);
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
+  uv *= 1.55;
+  float t = u_time;
+
+  float h = surfaceHeight(uv, t);
+  float eps = 0.015;
+  float hx = surfaceHeight(uv + vec2(eps, 0.0), t);
+  float hy = surfaceHeight(uv + vec2(0.0, eps), t);
+
+  vec3 normal = normalize(vec3((h - hx) / eps, (h - hy) / eps, 1.6));
+  vec3 lightDir = normalize(vec3(0.45 * sin(t * 0.35), 0.55 * cos(t * 0.25), 0.85));
+  vec3 viewDir = vec3(0.0, 0.0, 1.0);
+  vec3 halfVec = normalize(lightDir + viewDir);
+
+  // Liquid metallic diffuse + crisp specular sheen
+  float diff = clamp(dot(normal, lightDir), 0.0, 1.0);
+  float spec = pow(clamp(dot(normal, halfVec), 0.0, 1.0), 28.0);
+  float rim = pow(1.0 - clamp(dot(normal, viewDir), 0.0, 1.0), 2.4);
+
+  // Molten chrome banding from height field
+  float fold = smoothstep(0.22, 0.78, h);
+  float chromeBand = 0.5 + 0.5 * sin((h * 11.0 + normal.x * 2.2) - t * 0.45);
+  chromeBand = smoothstep(0.15, 0.92, chromeBand);
+
+  vec3 col = mix(u_c0, u_c1, fold * 0.82 + diff * 0.25);
+  col = mix(col, u_c2, chromeBand * 0.42 + rim * 0.35);
+  col += u_c2 * spec * 0.72;
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+function hexToRgb(hex) {
+  const clean = hex.replace('#', '');
+  const num = parseInt(clean, 16);
+  return [((num >> 16) & 255) / 255, ((num >> 8) & 255) / 255, (num & 255) / 255];
+}
 
 const PALETTES = {
-  light: {
-    base: '#dfe6f0',
-    ribbons: [
-      { a: 'rgba(148, 163, 184, 0.55)', b: 'rgba(255, 255, 255, 0.92)', speed: 0.9, amp: 70, freq: 0.0028, y: 0.22 },
-      { a: 'rgba(165, 180, 204, 0.48)', b: 'rgba(241, 245, 249, 0.85)', speed: -0.7, amp: 85, freq: 0.0022, y: 0.5 },
-      { a: 'rgba(130, 148, 175, 0.42)', b: 'rgba(255, 255, 255, 0.88)', speed: 1.15, amp: 65, freq: 0.0033, y: 0.78 },
-    ],
-    glint: 'rgba(255, 255, 255, 0.62)',
-    blobA: 'rgba(148, 163, 184, 0.55)',
-    blobB: 'rgba(255, 255, 255, 0.95)',
-  },
-  dark: {
-    base: '#0b1020',
-    ribbons: [
-      { a: 'rgba(56, 74, 108, 0.78)', b: 'rgba(223, 231, 242, 0.34)', speed: 0.9, amp: 75, freq: 0.0028, y: 0.22 },
-      { a: 'rgba(90, 107, 140, 0.62)', b: 'rgba(198, 212, 232, 0.28)', speed: -0.7, amp: 90, freq: 0.0022, y: 0.5 },
-      { a: 'rgba(42, 58, 90, 0.72)', b: 'rgba(223, 231, 242, 0.24)', speed: 1.15, amp: 70, freq: 0.0033, y: 0.78 },
-    ],
-    glint: 'rgba(223, 231, 242, 0.2)',
-    blobA: 'rgba(90, 107, 140, 0.62)',
-    blobB: 'rgba(223, 231, 242, 0.28)',
-  },
+  dark: ['#0d1322', '#5a6b8c', '#dfe7f2'].map(hexToRgb),
+  light: ['#dde5f0', '#b7c6da', '#ffffff'].map(hexToRgb),
 };
+
+function lerpVec3(cur, target, alpha) {
+  cur[0] += (target[0] - cur[0]) * alpha;
+  cur[1] += (target[1] - cur[1]) * alpha;
+  cur[2] += (target[2] - cur[2]) * alpha;
+}
+
+function compileShader(gl, type, src) {
+  const shader = gl.createShader(type);
+  gl.shaderSource(shader, src);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    gl.deleteShader(shader);
+    return null;
+  }
+  return shader;
+}
 
 export function initLiquidBackground() {
   const canvas = document.getElementById('liquid-bg-canvas');
-  if (!canvas || !canvas.getContext) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!canvas) return null;
 
-  let width = 0;
-  let height = 0;
-  let rafId = null;
+  const gl =
+    canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' }) ||
+    canvas.getContext('experimental-webgl');
+
+  if (!gl) return null;
+
+  const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SRC);
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SRC);
+  if (!vs || !fs) return null;
+
+  const program = gl.createProgram();
+  gl.attachShader(program, vs);
+  gl.attachShader(program, fs);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+
+  gl.useProgram(program);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.ARRAY_BUFFER);
+
+  const aPos = gl.getAttribLocation(program, 'a_pos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(program, 'u_res');
+  const uTime = gl.getUniformLocation(program, 'u_time');
+  const uC0 = gl.getUniformLocation(program, 'u_c0');
+  const uC1 = gl.getUniformLocation(program, 'u_c1');
+  const uC2 = gl.getUniformLocation(program, 'u_c2');
+
+  const isDarkNow = () => document.documentElement.getAttribute('data-theme') === 'dark';
+  const startPal = isDarkNow() ? PALETTES.dark : PALETTES.light;
+  const cur0 = [...startPal[0]];
+  const cur1 = [...startPal[1]];
+  const cur2 = [...startPal[2]];
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.max(1, Math.floor(width * dpr));
-    canvas.height = Math.max(1, Math.floor(height * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function getPalette() {
-    const theme = document.documentElement.getAttribute('data-theme');
-    return theme === 'dark' ? PALETTES.dark : PALETTES.light;
-  }
-
-  function renderFrame(timeMs) {
-    const t = timeMs * 0.0011;
-    const pal = getPalette();
-
-    ctx.fillStyle = pal.base;
-    ctx.fillRect(0, 0, width, height);
-
-    // 1. Flowing metallic spheres
-    const maxDim = Math.max(width, height);
-    const spheres = [
-      { x: 0.28 + Math.sin(t * 0.7) * 0.22, y: 0.3 + Math.cos(t * 0.55) * 0.2, r: 0.42, c: pal.blobA },
-      { x: 0.74 + Math.cos(t * 0.62) * 0.2, y: 0.26 + Math.sin(t * 0.8) * 0.18, r: 0.36, c: pal.blobB },
-      { x: 0.5 + Math.sin(t * 0.48 + 2.1) * 0.26, y: 0.76 + Math.cos(t * 0.66) * 0.16, r: 0.46, c: pal.blobA },
-    ];
-    for (const s of spheres) {
-      const cx = s.x * width;
-      const cy = s.y * height;
-      const rad = s.r * maxDim;
-      const g = ctx.createRadialGradient(cx, cy, rad * 0.04, cx, cy, rad);
-      g.addColorStop(0, s.c);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-      ctx.fill();
+    // Render at slightly reduced pixel ratio for silky 60fps on laptops & phones
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.0);
+    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
     }
-
-    // 2. Undulating liquid-metal ribbon waves
-    const step = Math.max(24, Math.floor(width / 36));
-    for (const r of pal.ribbons) {
-      const baseY = r.y * height;
-      const grad = ctx.createLinearGradient(0, baseY - r.amp * 1.4, 0, baseY + r.amp * 1.8);
-      grad.addColorStop(0, r.b);
-      grad.addColorStop(0.5, r.a);
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-
-      ctx.beginPath();
-      ctx.moveTo(0, height);
-      for (let x = 0; x <= width + step; x += step) {
-        const y =
-          baseY +
-          Math.sin(x * r.freq + t * r.speed) * r.amp +
-          Math.cos(x * r.freq * 1.7 - t * r.speed * 0.6) * (r.amp * 0.38);
-        ctx.lineTo(x, y);
-      }
-      ctx.lineTo(width, height);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      // Specular metallic highlight crest line
-      ctx.beginPath();
-      for (let x = 0; x <= width + step; x += step) {
-        const y =
-          baseY +
-          Math.sin(x * r.freq + t * r.speed) * r.amp +
-          Math.cos(x * r.freq * 1.7 - t * r.speed * 0.6) * (r.amp * 0.38);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = r.b;
-      ctx.lineWidth = 2.2;
-      ctx.stroke();
-    }
-
-    // 3. Diagonal sweeping chrome glint
-    const sweep = (Math.sin(t * 0.65) * 0.5 + 0.5) * width * 1.4 - width * 0.2;
-    const sheen = ctx.createLinearGradient(sweep - 220, 0, sweep + 220, height);
-    sheen.addColorStop(0, 'rgba(255,255,255,0)');
-    sheen.addColorStop(0.5, pal.glint);
-    sheen.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = sheen;
-    ctx.fillRect(0, 0, width, height);
-
-    rafId = requestAnimationFrame(renderFrame);
   }
 
-  resize();
+  let rafId = null;
+  function frame(now) {
+    resize();
+    const target = isDarkNow() ? PALETTES.dark : PALETTES.light;
+    lerpVec3(cur0, target[0], 0.08);
+    lerpVec3(cur1, target[1], 0.08);
+    lerpVec3(cur2, target[2], 0.08);
+
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, now * 0.001);
+    gl.uniform3f(uC0, cur0[0], cur0[1], cur0[2]);
+    gl.uniform3f(uC1, cur1[0], cur1[1], cur1[2]);
+    gl.uniform3f(uC2, cur2[0], cur2[1], cur2[2]);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    rafId = requestAnimationFrame(frame);
+  }
+
   window.addEventListener('resize', resize);
+  resize();
   if (rafId) cancelAnimationFrame(rafId);
-  rafId = requestAnimationFrame(renderFrame);
+  rafId = requestAnimationFrame(frame);
 
-  return {
-    redraw() {
-      // Continuously animating on rAF; next frame picks up new theme immediately
-    },
-  };
+  return { redraw() {} };
 }
