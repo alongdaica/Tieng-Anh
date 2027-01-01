@@ -5,8 +5,7 @@
    ========================================================================== */
 
 :root {
-  --font-sans: 'Geist', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Newsreader', 'Be Vietnam Pro', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
   /* Flowmead + ReUI Light Theme */
@@ -187,12 +186,11 @@ textarea:focus-visible,
 
 .brand h1 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.38rem;
-  font-weight: 500;
-  letter-spacing: -0.025em;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--foreground);
-  line-height: 1.15;
+  line-height: 1.25;
 }
 
 .subtitle {
@@ -353,12 +351,10 @@ textarea:focus-visible,
 
 .unit-title-row h2 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.48rem;
-  font-weight: 500;
+  font-size: 1.2rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--foreground);
-  line-height: 1.2;
 }
 
 .unit-vi-title {
@@ -485,9 +481,8 @@ textarea:focus-visible,
 .section-head h3,
 .panel-title {
   margin: 4px 0 0;
-  font-family: var(--font-serif);
-  font-size: 1.18rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--foreground);
 }
@@ -725,18 +720,16 @@ textarea:focus-visible,
 
 .word-display {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.15rem, 4.4vw, 2.85rem);
-  font-weight: 500;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--foreground);
 }
 
 .meaning-display {
   margin: 0 0 14px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 3.2vw, 2rem);
-  font-weight: 500;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 700;
   color: var(--foreground);
   letter-spacing: -0.02em;
 }
@@ -1777,11 +1770,10 @@ kbd {
   position: relative;
   margin: 12px 0 0;
   padding-left: 18px;
-  font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 16.5px;
   line-height: 1.78;
-  font-weight: 400;
-  letter-spacing: -0.005em;
+  font-weight: 500;
+  letter-spacing: -0.015em;
   color: var(--foreground);
   outline: none;
   border-radius: 8px;
@@ -1928,12 +1920,12 @@ kbd {
 }
 
 .aifx-bg-host::before {
-  background-image: url('./assets/bg-light.png?v=21');
+  background-image: url('./assets/bg-light.png?v=22');
   opacity: 1;
 }
 
 .aifx-bg-host::after {
-  background-image: url('./assets/bg-dark.jpg?v=21');
+  background-image: url('./assets/bg-dark.jpg?v=22');
   opacity: 0;
 }
 
