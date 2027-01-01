@@ -1,7 +1,7 @@
 import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js';
 import { GRAMMAR_BANK } from './data/grammar-bank.js';
 import { LISTENING_BANK } from './data/listening-bank.js';
-import { createVoiceRecorder, onPlaybackChange, showToast, speakEnglish, stopSpeaking } from './audio.js';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 
@@ -131,6 +131,7 @@ const els = {
   listenBlanks: document.getElementById('listen-blanks'),
   listenResetBlanks: document.getElementById('listen-reset-blanks'),
   listenBlanksFeedback: document.getElementById('listen-blanks-feedback'),
+  voiceSelect: document.getElementById('voice-select'),
   dictCounter: document.getElementById('dictation-counter'),
   dictPlay: document.getElementById('dict-play'),
   dictSlow: document.getElementById('dict-slow'),
@@ -1143,6 +1144,37 @@ els.writingCheck.addEventListener('click', () => {
 });
 
 // Init
+function populateVoiceSelect() {
+  if (!els.voiceSelect) return;
+  const voices = getEnglishVoices();
+  const savedUri = getPreferredVoiceURI();
+  els.voiceSelect.innerHTML = '';
+
+  const autoOpt = document.createElement('option');
+  autoOpt.value = '';
+  autoOpt.textContent = voices.length ? `Tự động (${voices[0].name.replace(/Microsoft |Online \(Natural\) - /g, '').trim()})` : 'Giọng tự động (Tốt nhất)';
+  els.voiceSelect.appendChild(autoOpt);
+
+  voices.slice(0, 12).forEach((v) => {
+    const opt = document.createElement('option');
+    opt.value = v.voiceURI;
+    opt.textContent = `${v.name.replace(/Microsoft /g, '')} (${v.lang})`;
+    if (v.voiceURI === savedUri) opt.selected = true;
+    els.voiceSelect.appendChild(opt);
+  });
+}
+
+if (els.voiceSelect) {
+  populateVoiceSelect();
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.addEventListener('voiceschanged', populateVoiceSelect);
+  }
+  els.voiceSelect.addEventListener('change', () => {
+    setPreferredVoice(els.voiceSelect.value);
+    showToast('✓ Đã đổi giọng đọc tiếng Anh.');
+  });
+}
+
 applyTheme();
 renderHeaderAndUnits();
 renderActiveView();
