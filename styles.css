@@ -1924,7 +1924,7 @@ kbd {
     radial-gradient(60% 50% at 15% 15%, rgba(16, 185, 129, 0.22), transparent 60%),
     radial-gradient(55% 45% at 88% 20%, rgba(27, 110, 243, 0.22), transparent 62%),
     radial-gradient(50% 45% at 75% 88%, rgba(14, 165, 233, 0.16), transparent 60%),
-    url('./assets/bg-light.png?v=24');
+    url('./assets/bg-light.png?v=25');
   opacity: 1;
 }
 
@@ -1933,7 +1933,7 @@ kbd {
     radial-gradient(55% 48% at 18% 12%, rgba(16, 185, 129, 0.26), transparent 60%),
     radial-gradient(55% 45% at 86% 22%, rgba(56, 139, 255, 0.28), transparent 62%),
     radial-gradient(50% 45% at 70% 90%, rgba(6, 182, 212, 0.18), transparent 60%),
-    url('./assets/bg-dark.jpg?v=24');
+    url('./assets/bg-dark.jpg?v=25');
   opacity: 0;
 }
 
@@ -2251,11 +2251,12 @@ kbd {
   --ui-glw-edge: rgba(255, 255, 255, 0.25);
 }
 
-/* Floating Bot Container */
+/* Floating Bot Container — docked at right-center margin (X position) */
 .dict-bot-root {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  right: clamp(20px, 3vw, 48px);
+  top: 52%;
+  translate: 0 -50%;
   z-index: 90;
   display: flex;
   flex-direction: column;
@@ -2324,13 +2325,14 @@ kbd {
   border-color: rgba(255, 255, 255, 0.3);
 }
 
-/* Liquid Glass Dictionary Popover */
+/* Liquid Glass Dictionary Popover — opens neatly to the left of Cloudy */
 .dict-panel {
   position: fixed;
-  right: 22px;
-  bottom: 118px;
-  width: min(410px, calc(100vw - 28px));
-  max-height: min(610px, calc(100vh - 144px));
+  right: calc(clamp(20px, 3vw, 48px) + 96px);
+  top: 52%;
+  translate: 0 -50%;
+  width: min(410px, calc(100vw - 140px));
+  max-height: min(610px, calc(100vh - 48px));
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -2363,11 +2365,11 @@ kbd {
 @keyframes dictPopIn {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.96);
+    transform: translateX(14px) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateX(0) scale(1);
   }
 }
 
@@ -2856,8 +2858,10 @@ kbd {
     padding: 24px 16px;
   }
   .dict-bot-root {
+    top: auto;
     right: 14px;
     bottom: 14px;
+    translate: none;
   }
   .dict-bot-fab {
     width: 66px;
@@ -2868,10 +2872,12 @@ kbd {
     border-radius: 20px;
   }
   .dict-panel {
+    top: auto;
     right: 12px;
     left: 12px;
     width: auto;
     bottom: 96px;
+    translate: none;
     max-height: 70vh;
   }
 }
