@@ -1,11 +1,12 @@
-import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=25';
-import { GRAMMAR_BANK } from './data/grammar-bank.js?v=25';
-import { LISTENING_BANK } from './data/listening-bank.js?v=25';
-import { SPEAKING_BANK } from './data/speaking-bank.js?v=25';
-import { READING_BANK } from './data/reading-bank.js?v=25';
-import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=25';
-import { createListeningPlayer, formatTime } from './listening-player.js?v=25';
-import { initDictBot } from './dict-bot.js?v=25';
+import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=26';
+import { GRAMMAR_BANK } from './data/grammar-bank.js?v=26';
+import { GRAMMAR_FOCUS_GUIDES } from './data/grammar-focus-guides.js?v=26';
+import { LISTENING_BANK } from './data/listening-bank.js?v=26';
+import { SPEAKING_BANK } from './data/speaking-bank.js?v=26';
+import { READING_BANK } from './data/reading-bank.js?v=26';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=26';
+import { createListeningPlayer, formatTime } from './listening-player.js?v=26';
+import { initDictBot } from './dict-bot.js?v=26';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 
@@ -116,8 +117,7 @@ const els = {
   fcNext: document.getElementById('fc-next'),
   fcToggleMaster: document.getElementById('fc-toggle-master'),
   grammarTitle: document.getElementById('grammar-title'),
-  grammarSummary: document.getElementById('grammar-summary'),
-  grammarExamples: document.getElementById('grammar-examples'),
+  grammarGuide: document.getElementById('grammar-guide'),
   grammarBatchTabs: document.getElementById('grammar-batch-tabs'),
   grammarProgressBadge: document.getElementById('grammar-progress-badge'),
   grammarResetBtn: document.getElementById('grammar-reset-btn'),
@@ -524,17 +524,95 @@ function renderGrammarQuiz(unit) {
   }
 }
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function highlightKeywords(str, cls = 'gf-kw') {
+  return escapeHtml(str).replace(/==([^=]+)==/g, `<mark class="${cls}">$1</mark>`);
+}
+
 function renderVocabAndGrammar() {
   renderFlashcard();
   const unit = getUnit();
   els.grammarTitle.textContent = unit.grammar.title;
-  els.grammarSummary.textContent = unit.grammar.summary;
 
-  els.grammarExamples.innerHTML = '';
-  for (const ex of unit.grammar.examples) {
-    const li = document.createElement('li');
-    li.textContent = ex;
-    els.grammarExamples.appendChild(li);
+  const guide = GRAMMAR_FOCUS_GUIDES[unit.id];
+  if (!guide) {
+    els.grammarGuide.innerHTML = `<p class="body-text grammar-summary-box">${escapeHtml(unit.grammar.summary)}</p>`;
+  } else {
+    const formulasHtml = guide.formulas
+      .map(
+        (f) => `
+      <div class="gf-formula">
+        <span class="gf-formula-label">${escapeHtml(f.label)}</span>
+        <div class="gf-formula-pattern">${highlightKeywords(f.pattern)}</div>
+        ${f.note ? `<span class="gf-formula-note">${escapeHtml(f.note)}</span>` : ''}
+      </div>`
+      )
+      .join('');
+
+    const keywordsHtml = guide.keywords
+      .map(
+        (g) => `
+      <div class="gf-kw-group gf-tone-${escapeHtml(g.tone)}">
+        <span class="gf-kw-group-label">${escapeHtml(g.group)}</span>
+        <div class="gf-kw-chips">
+          ${g.items
+            .map(
+              (item) => `<span class="gf-chip"><strong>${escapeHtml(item.kw)}</strong>${item.hint ? ` <em>${escapeHtml(item.hint)}</em>` : ''}</span>`
+            )
+            .join('')}
+        </div>
+      </div>`
+      )
+      .join('');
+
+    const trapHtml = guide.trap
+      ? `
+      <div class="gf-trap">
+        <div class="gf-trap-hd">⚠️ Bẫy hay gặp</div>
+        <div class="gf-trap-rows">
+          <div class="gf-trap-row gf-trap-bad"><span class="gf-mark-x">✗</span><span>${highlightKeywords(guide.trap.bad, 'gf-kw-bad')}</span></div>
+          <div class="gf-trap-row gf-trap-good"><span class="gf-mark-ok">✓</span><span>${highlightKeywords(guide.trap.good, 'gf-kw-good')}</span></div>
+        </div>
+        <p class="gf-trap-why">→ ${escapeHtml(guide.trap.why)}</p>
+      </div>`
+      : '';
+
+    const examplesHtml = guide.examples
+      .map(
+        (ex) => `
+      <li>
+        <div class="gf-ex-en">${highlightKeywords(ex.en)}</div>
+        <div class="gf-ex-vi">${escapeHtml(ex.vi)}</div>
+      </li>`
+      )
+      .join('');
+
+    els.grammarGuide.innerHTML = `
+      <div class="gf-hook">
+        <span class="gf-hook-icon" aria-hidden="true">💡</span>
+        <div>
+          <span class="gf-hook-label">Mẹo nhớ 1 giây</span>
+          <p class="gf-hook-text">${guide.hook}</p>
+        </div>
+      </div>
+      <div class="gf-formulas">${formulasHtml}</div>
+      <div class="gf-kw-board">
+        <div class="gf-sub-label">Từ khóa nhận diện nhanh</div>
+        <div class="gf-kw-grid">${keywordsHtml}</div>
+      </div>
+      ${trapHtml}
+      <div class="gf-examples-wrap">
+        <div class="gf-sub-label">Ví dụ có đánh dấu Keyword</div>
+        <ul class="gf-examples">${examplesHtml}</ul>
+      </div>
+    `;
   }
 
   renderGrammarQuiz(unit);
