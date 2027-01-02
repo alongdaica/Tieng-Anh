@@ -1,12 +1,12 @@
-import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=26';
-import { GRAMMAR_BANK } from './data/grammar-bank.js?v=26';
-import { GRAMMAR_FOCUS_GUIDES } from './data/grammar-focus-guides.js?v=26';
-import { LISTENING_BANK } from './data/listening-bank.js?v=26';
-import { SPEAKING_BANK } from './data/speaking-bank.js?v=26';
-import { READING_BANK } from './data/reading-bank.js?v=26';
-import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=26';
-import { createListeningPlayer, formatTime } from './listening-player.js?v=26';
-import { initDictBot } from './dict-bot.js?v=26';
+import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=27';
+import { GRAMMAR_BANK } from './data/grammar-bank.js?v=27';
+import { GRAMMAR_FOCUS_GUIDES } from './data/grammar-focus-guides.js?v=27';
+import { LISTENING_BANK } from './data/listening-bank.js?v=27';
+import { SPEAKING_BANK } from './data/speaking-bank.js?v=27';
+import { READING_BANK } from './data/reading-bank.js?v=27';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=27';
+import { createListeningPlayer, formatTime } from './listening-player.js?v=27';
+import { initDictBot } from './dict-bot.js?v=27';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 
@@ -594,22 +594,27 @@ function renderVocabAndGrammar() {
       )
       .join('');
 
+    const situationHtml = guide.situation
+      ? `<div class="gf-situation">${guide.situation}</div>`
+      : '';
+
     els.grammarGuide.innerHTML = `
       <div class="gf-hook">
         <span class="gf-hook-icon" aria-hidden="true">💡</span>
         <div>
-          <span class="gf-hook-label">Mẹo nhớ 1 giây</span>
+          <span class="gf-hook-label">Hiểu nhanh trong 5 giây</span>
           <p class="gf-hook-text">${guide.hook}</p>
         </div>
       </div>
+      ${situationHtml}
       <div class="gf-formulas">${formulasHtml}</div>
       <div class="gf-kw-board">
-        <div class="gf-sub-label">Từ khóa nhận diện nhanh</div>
+        <div class="gf-sub-label">Nhìn thấy từ khóa → Chọn ngay</div>
         <div class="gf-kw-grid">${keywordsHtml}</div>
       </div>
       ${trapHtml}
       <div class="gf-examples-wrap">
-        <div class="gf-sub-label">Ví dụ có đánh dấu Keyword</div>
+        <div class="gf-sub-label">Ví dụ đời thường (đã tô màu Keyword)</div>
         <ul class="gf-examples">${examplesHtml}</ul>
       </div>
     `;

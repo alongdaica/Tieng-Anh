@@ -1,241 +1,252 @@
 /* ==========================================================================
- * Grammar Focus Cheat-Sheets — Units 1–10
- * Designed to be understood in 1 glance:
- * - hook: mental picture / 1-line memory trick
- * - formulas: compact pattern cards (==kw== renders as highlighted keyword)
- * - keywords: color-coded signal chips
- * - trap: most common mistake (bad vs good)
- * - examples: English sentences with ==kw== highlight + Vietnamese meaning
+ * Grammar Focus Cheat-Sheets — Units 1–10 (Plain Everyday Vietnamese Edition)
+ * Written like a friend explaining in 5 seconds — NO intimidating jargon:
+ * - situation: mini real-life scene you can picture instantly
+ * - hook: 1-line "tưởng tượng / dịch trong đầu" memory trick
+ * - decide: "Thấy X → chọn Y" quick decision rules for quizzes
+ * - formulas: tiny ready-to-copy sentence frames (==kw== highlighted)
+ * - keywords: everyday signal chips
+ * - trap: 1 common mistake (bad vs good)
+ * - examples: English sentence (==kw==) + natural Vietnamese meaning
  * ========================================================================== */
 
 export const GRAMMAR_FOCUS_GUIDES = {
   1: {
-    hook: 'Nghĩ ngay tới chiếc <strong>check-list trải nghiệm đời mình</strong> — chỉ cần biết <em>đã từng hay chưa</em>, không cần nói rõ ngày giờ.',
+    hook: 'Chỉ cần hỏi 1 câu: <strong>Câu này có nói rõ NGÀY/NĂM không?</strong><br>Không nói rõ → dùng <code>have/has + V3</code>. Có nói rõ (hôm qua, năm ngoái...) → dùng <code>quá khứ (V2)</code>.',
+    situation: '💬 Bạn rủ bạn mới đi ăn vịt quay Bắc Kinh: <em>“Mày ăn thử món này chưa?”</em> — Bạn không hỏi nó ăn hôm nào, chỉ hỏi <strong>đã từng ăn hay chưa thôi!</strong>',
     formulas: [
-      { label: 'Công thức gốc', pattern: 'S + ==have / has== + ==V3/ed==', note: 'I/You/We/They → have · He/She/It → has' },
-      { label: 'Có ngày cụ thể', pattern: 'Simple Past (==V2/ed==)', note: 'Gặp yesterday, last year, in 2022 → chia quá khứ đơn!' },
+      { label: 'Chuyện chưa rõ ngày giờ', pattern: '==have / has== + hành động đã làm (V3)', note: 'Ví dụ: eat → eaten · go → been/gone · try → tried' },
+      { label: 'Chuyện có ngày giờ rõ ràng', pattern: 'hành động quá khứ (==V2==)', note: 'Ví dụ: go → went · see → saw · buy → bought' },
     ],
     keywords: [
-      { group: 'Trải nghiệm', tone: 'blue', items: [{ kw: 'ever', hint: 'đã từng (?)' }, { kw: 'never', hint: 'chưa bao giờ (-)' }, { kw: 'before', hint: 'trước đây (cuối câu)' }] },
-      { group: 'Tiến độ', tone: 'green', items: [{ kw: 'already', hint: 'rồi (+)' }, { kw: 'yet', hint: 'chưa (- / ? cuối câu)' }] },
-      { group: 'Quá khứ đơn', tone: 'amber', items: [{ kw: 'yesterday', hint: 'hôm qua' }, { kw: 'last year', hint: 'năm ngoái' }, { kw: 'in 2022', hint: 'mốc rõ' }] },
+      { group: 'Thấy mấy từ này → dùng have / has', tone: 'green', items: [{ kw: 'ever', hint: 'đã từng?' }, { kw: 'yet', hint: 'chưa? (cuối câu)' }, { kw: 'already', hint: 'làm rồi' }, { kw: 'never', hint: 'chưa bao giờ' }] },
+      { group: 'Thấy mấy từ này → dùng quá khứ V2', tone: 'amber', items: [{ kw: 'yesterday', hint: 'hôm qua' }, { kw: 'last year', hint: 'năm ngoái' }, { kw: 'in 2022', hint: 'có năm rõ' }, { kw: 'ago', hint: 'cách đây' }] },
     ],
     trap: {
-      bad: 'I ==have gone== to Tokyo ==last year==.',
-      good: 'I ==went== to Tokyo ==last year==.',
-      why: 'Có mốc thời gian rõ → bỏ have, dùng V2!',
+      bad: 'I ==have visited== Tokyo ==last year==.',
+      good: 'I ==visited== Tokyo ==last year==.',
+      why: 'Đã nói rõ "năm ngoái" (last year) thì bỏ chữ "have", dùng V2 cho gọn!',
     },
     examples: [
-      { en: 'Have you ==ever== tried Beijing duck? — No, I haven’t tried it ==yet==.', vi: 'Bạn đã từng thử vịt quay Bắc Kinh chưa? — Chưa, mình vẫn chưa thử.' },
-      { en: 'I have ==already== climbed Mt. Fuji, and I ==went== to Tokyo ==last year==.', vi: 'Mình đã leo núi Phú Sĩ rồi, và mình đi Tokyo hồi năm ngoái.' },
-      { en: 'She has ==never== been to Paris ==before==.', vi: 'Trước đây cô ấy chưa bao giờ tới Paris.' },
+      { en: 'Have you ==ever== tried Beijing duck? — No, I haven’t tried it ==yet==.', vi: 'Bạn từng ăn vịt quay Bắc Kinh chưa? — Chưa, mình chưa ăn.' },
+      { en: 'I have ==already== climbed Mt. Fuji, and I ==went== to Tokyo ==last year==.', vi: 'Mình leo núi Phú Sĩ rồi (không nói ngày). Còn đi Tokyo thì hồi năm ngoái (có ngày rõ).' },
+      { en: 'She has ==never== been to Paris ==before==.', vi: 'Trước giờ cô ấy chưa từng tới Paris.' },
     ],
   },
 
   2: {
-    hook: 'Nhớ nhanh bằng hình ảnh: <strong>for</strong> = chiếc <em>đồng hồ bấm giờ</em> (đếm bao lâu) · <strong>since</strong> = <em>ghim trên lịch</em> (bắt đầu khi nào).',
+    hook: '<strong>for</strong> = đếm xem <em>ĐƯỢC BAO LÂU rồi</em> (2 tiếng, 3 năm).<br><strong>since</strong> = chỉ vào <em>MỐC BẮT ĐẦU</em> (từ 6:30, từ năm 2020).<br><strong>would rather</strong> = <em>“thà / thích ... hơn”</em> (nói thẳng động từ, đừng thêm <code>to</code>).',
+    situation: '💬 Bạn đứng chờ phim ở rạp: nhìn đồng hồ thấy <strong>đợi 20 phút rồi</strong> → <code>for 20 minutes</code>; nhớ lại <strong>đứng từ 6:30</strong> → <code>since 6:30</code>.',
     formulas: [
-      { label: 'Khoảng thời gian', pattern: '==for== + số lượng / độ dài', note: 'for 2 hours, for 5 years, for a long time' },
-      { label: 'Mốc bắt đầu', pattern: '==since== + điểm thời gian', note: 'since 2020, since 6:30, since Monday' },
-      { label: 'Chọn sở thích', pattern: '==would rather== + ==V nguyên mẫu== (... ==than== ...)', note: 'Thà làm A hơn làm B · Viết tắt: I’d rather' },
+      { label: 'Trả lời "Được bao lâu?"', pattern: '==for== + con số / khoảng thời gian', note: 'for 20 minutes · for 3 days · for 5 years' },
+      { label: 'Trả lời "Từ khi nào?"', pattern: '==since== + giờ / thứ / năm bắt đầu', note: 'since 6:30 · since Monday · since 2020' },
+      { label: 'Nói "Mình thích làm X hơn"', pattern: 'I’d ==rather== + ==hành động gốc==', note: 'Ví dụ: I’d rather stay home (KHÔNG nói "to stay")' },
     ],
     keywords: [
-      { group: 'Độ dài (bao lâu?)', tone: 'blue', items: [{ kw: 'for', hint: '2 hours / 3 days / years' }] },
-      { group: 'Mốc (từ khi nào?)', tone: 'green', items: [{ kw: 'since', hint: '2020 / 6:30 / yesterday' }] },
-      { group: 'So thích', tone: 'amber', items: [{ kw: 'would rather', hint: '+ V (không "to"!)' }, { kw: 'would like', hint: '+ to-V (muốn lịch sự)' }] },
+      { group: 'Có con số đếm (2, 5, 20...)', tone: 'blue', items: [{ kw: 'for', hint: '2 hours / 3 weeks / a long time' }] },
+      { group: 'Là mốc trên lịch / đồng hồ', tone: 'green', items: [{ kw: 'since', hint: '2020 / 6:30 / yesterday' }] },
+      { group: 'Nói sở thích', tone: 'amber', items: [{ kw: 'would rather + V', hint: 'không có "to"' }, { kw: 'would like + to V', hint: 'muốn (lịch sự)' }] },
     ],
     trap: {
       bad: 'I’d rather ==to watch== a comedy.',
       good: 'I’d rather ==watch== a comedy.',
-      why: 'Sau "would rather" là V nguyên mẫu — KHÔNG có "to"!',
+      why: 'Thấy "rather" thì bỏ thẳng chữ "to" đi!',
     },
     examples: [
-      { en: 'I have waited here ==for== twenty minutes / ==since== 6:30.', vi: 'Mình đã đợi ở đây được 20 phút / từ lúc 6:30.' },
-      { en: '==Would you rather== stream a movie at home or go to the theater?', vi: 'Bạn thích xem phim ở nhà hay ra rạp hơn?' },
-      { en: 'To tell you the truth, I’d ==rather not== watch a violent action film.', vi: 'Nói thật là mình không thích xem phim hành động bạo lực.' },
+      { en: 'I have waited here ==for== twenty minutes / ==since== 6:30.', vi: 'Mình đợi ở đây được 20 phút rồi / từ lúc 6:30 rồi.' },
+      { en: '==Would you rather== stream a movie at home or go to the theater?', vi: 'Bạn thích coi phim ở nhà hay ra rạp hơn?' },
+      { en: 'I’d ==rather not== watch a violent action film.', vi: 'Mình không thích xem phim hành động bạo lực đâu.' },
     ],
   },
 
   3: {
-    hook: '<strong>will</strong> = <em>phản xạ hứa ngay tại chỗ</em> (như lễ tân khách sạn gật đầu liền). <strong>If loại 1</strong> = <em>nếu A xảy ra thật thì B sẽ xảy ra</em>.',
+    hook: '<strong>will</strong> = <em>“ok để mình làm liền cho!”</em> (quyết định ngay lúc nói).<br><strong>If ..., will ...</strong> = <em>“Nếu chuyện này xảy ra, thì mình sẽ...”</em>',
+    situation: '💬 Khách gọi xuống quầy lễ tân: <em>“Phòng hết khăn!”</em> → Lễ tân nói ngay: <em>“Tôi sẽ mang lên liền!”</em> (<code>I’ll bring it right away</code>).',
     formulas: [
-      { label: 'Quyết định / Lời hứa', pattern: 'S + ==will / ’ll== + ==V nguyên mẫu==', note: 'Phủ định: will not = won’t' },
-      { label: 'Điều kiện loại 1 (có thật)', pattern: '==If== + S + ==V (hiện tại)==, S + ==will== + V', note: 'Đảo vế cũng được: S will V if S V(s/es)' },
+      { label: 'Hứa / Giúp liền tại chỗ', pattern: 'I==’ll== (will) + ==hành động gốc==', note: 'Từ chối / Không làm: won’t (= will not)' },
+      { label: 'Câu "Nếu ... thì ..."', pattern: '==If== + (hiện tại thường), ... ==will== + hành động', note: 'Đặt câu: vế có If đừng nhét chữ "will" vào!' },
     ],
     keywords: [
-      { group: 'Khi dùng will', tone: 'blue', items: [{ kw: 'right away', hint: 'ngay lập tức' }, { kw: 'promise', hint: 'hứa' }, { kw: 'won’t', hint: 'phủ định' }] },
-      { group: 'Mẹo nhớ If 1', tone: 'green', items: [{ kw: 'If + hiện tại', hint: 'cấm có will!' }, { kw: 'vế sau: will', hint: 'kết quả tương lai' }] },
+      { group: 'Thấy dấu hiệu hứa / giúp liền', tone: 'blue', items: [{ kw: 'I’ll', hint: 'để tôi làm cho' }, { kw: 'right away', hint: 'ngay bây giờ' }, { kw: 'won’t', hint: 'sẽ không' }] },
+      { group: 'Công thức "Nếu... thì..."', tone: 'green', items: [{ kw: 'Vế If', hint: 'KHÔNG có will' }, { kw: 'Vế còn lại', hint: 'DÙNG will' }] },
     ],
     trap: {
       bad: 'If the room ==will not== have Wi-Fi, we won’t stay.',
       good: 'If the room ==doesn’t== have Wi-Fi, we ==won’t== stay.',
-      why: 'Ngay sau "If" luôn chia Hiện tại đơn — tuyệt đối không nhét "will"!',
+      why: 'Mẹo nhớ cực dễ: 1 câu If loại 1 chỉ có ĐÚNG 1 chữ "will" — và nó nằm ở vế KHÔNG có If!',
     },
     examples: [
-      { en: 'I==’ll== check your reservation ==right away==, sir.', vi: 'Tôi sẽ kiểm tra đặt phòng của ông ngay lập tức ạ.' },
-      { en: '==If== you ==book== early, you ==will get== a free breakfast buffet.', vi: 'Nếu bạn đặt sớm, bạn sẽ được buffet sáng miễn phí.' },
-      { en: '==If== the room ==doesn’t have== Wi-Fi, we ==won’t stay== there.', vi: 'Nếu phòng không có Wi-Fi, tụi mình sẽ không ở đó.' },
+      { en: 'I==’ll== check your reservation ==right away==, sir.', vi: 'Để tôi kiểm tra đặt phòng của anh ngay lập tức ạ.' },
+      { en: '==If== you ==book== early, you ==will get== free breakfast.', vi: 'Nếu bạn đặt sớm, bạn sẽ được ăn sáng miễn phí.' },
+      { en: '==If== the room ==doesn’t have== Wi-Fi, we ==won’t stay== there.', vi: 'Nếu phòng không có Wi-Fi, tụi mình sẽ không ở đâu.' },
     ],
   },
 
   4: {
-    hook: 'Quá khứ đang chạy như <strong>cuộn phim</strong> (<code>was/were + V-ing</code>) thì có sự cố <strong>cắt ngang đột ngột</strong> (<code>V2/ed</code>). Cụm động từ gặp <code>it/them</code> → <strong>kẹp vào giữa</strong>!',
+    hook: 'Cảnh phim quá khứ: việc <strong>ĐANG làm dở</strong> (<code>was/were + V-ing</code>) thì bỗng có việc khác <strong>ĐỤNG VÔ ngang</strong> (<code>V2</code>).<br>Còn <code>turn it on / fill it up</code>: cứ thấy <code>it / them</code> thì <strong>nhét nó vào GIỮA</strong>!',
+    situation: '💬 Kể lại vụ va quẹt xe: <em>“Tui đang lái xe ngon lành (việc dài) thì tự nhiên xe kia quẹt cái rầm (việc chen ngang)!”</em>',
     formulas: [
-      { label: 'Cắt ngang trong quá khứ', pattern: '==was / were + V-ing==  +  ==when==  +  ==V2/ed==', note: 'Đang diễn ra (dài) bị chen ngang (ngắn)' },
-      { label: 'Cụm động từ tách được', pattern: 'turn ==it== on  ✓  |  turn ==the lights== on  ✓  |  turn on ==the lights==  ✓', note: 'Đại từ (it / them) bắt buộc đứng GIỮA!' },
+      { label: 'Việc đang làm dở + việc chen ngang', pattern: '==was/were + V-ing== ... ==when== ... ==V2==', note: 'Đang diễn ra = was/were + ing · Bỗng nhiên = V2' },
+      { label: 'Bật / đổ đầy thứ gì đó', pattern: 'turn ==it== on ✓ · fill ==it== up ✓', note: 'Nếu nói tên thật (the lights) thì để giữa hay cuối đều được!' },
     ],
     keywords: [
-      { group: 'Hành động dài', tone: 'blue', items: [{ kw: 'was / were + V-ing', hint: 'đang xảy ra' }, { kw: 'while', hint: 'trong khi' }] },
-      { group: 'Hành động xen vào', tone: 'amber', items: [{ kw: 'when + V2/ed', hint: 'bỗng nhiên' }] },
-      { group: 'Luôn kẹp giữa', tone: 'rose', items: [{ kw: 'it / them', hint: 'turn it on, fill it up' }] },
+      { group: 'Việc đang diễn ra dài', tone: 'blue', items: [{ kw: 'was / were + V-ing', hint: 'đang làm...' }, { kw: 'while', hint: 'trong lúc đang' }] },
+      { group: 'Việc xen ngang nhanh', tone: 'amber', items: [{ kw: 'when + V2', hint: 'thì bỗng nhiên...' }] },
+      { group: 'Bắt buộc kẹp vào giữa', tone: 'rose', items: [{ kw: 'turn it on', hint: 'bật nó lên' }, { kw: 'fill it up', hint: 'đổ đầy nó' }] },
     ],
     trap: {
-      bad: 'Don’t forget to turn ==on it==.',
-      good: 'Don’t forget to turn ==it on==.',
-      why: 'it / them không bao giờ được đứng cuối cụm động từ tách được!',
+      bad: 'Please turn ==on it==.',
+      good: 'Please turn ==it on==.',
+      why: 'Chữ "it" (nó) hoặc "them" (chúng) luôn phải đứng GIỮA 2 từ, không được bỏ ra cuối!',
     },
     examples: [
-      { en: 'I ==was driving== to work ==when== another car ==hit== my bumper.', vi: 'Tôi đang lái xe đi làm thì một xe khác đụng trúng cản xe.' },
-      { en: 'Please fill ==the tank== up / fill up ==the tank== / fill ==it== up.', vi: 'Làm ơn đổ đầy bình xăng nhé.' },
-      { en: 'Don’t forget to ==turn your headlights on== at dusk.', vi: 'Đừng quên bật đèn pha lúc chập tối.' },
+      { en: 'I ==was driving== to work ==when== another car ==hit== my bumper.', vi: 'Mình đang lái xe đi làm thì xe khác đụng vào cản xe.' },
+      { en: 'Please fill ==it== up.', vi: 'Làm ơn đổ đầy bình (nó) giúp nhé.' },
+      { en: 'Don’t forget to ==turn your headlights on== at dusk.', vi: 'Đừng quên bật đèn pha lúc trời tối nhé.' },
     ],
   },
 
   5: {
-    hook: '<strong>Đếm được 1–2–3 cái</strong> → <code>many</code>. <strong>Chất lỏng / không đếm được</strong> → <code>much</code>. Phân vân? Chọn <code>a lot of</code> là đúng cả hai!',
+    hook: 'Hỏi bản thân: <strong>“Cái này đếm 1 cái, 2 cái được không?”</strong><br>Đếm được (lược, dao cạo) → <code>many</code>. Không đếm được (dầu gội, nước) → <code>much</code>. Bí quá → <code>a lot of</code> dùng được cho tất cả!',
+    situation: '💬 Mở tủ phòng tắm kiểm đồ: thấy bàn chải thì đếm được (<em>1, 2, 3 cái</em> → <code>many</code>), còn dầu gội trong chai lỏng lẻo không đếm được (→ <code>much</code>).',
     formulas: [
-      { label: 'Số lượng', pattern: '==many== + N(s/es)  |  ==much== + N không đếm  |  ==a lot of== + cả 2', note: 'many/much hay gặp ở câu (-) và (?)' },
-      { label: 'Đại từ bất định', pattern: '==some-== (+)  |  ==any-== (- / ?)  |  ==no-== (nghĩa KHÔNG)', note: 'Động từ đi sau luôn chia SỐ ÍT (is / has / V-s)' },
+      { label: 'Chọn much / many / a lot of', pattern: '==many== (đếm được) · ==much== (không đếm) · ==a lot of== (cả 2)', note: 'many / much thường dùng trong câu "không có" hoặc câu hỏi' },
+      { label: 'Nói "ai đó / cái gì đó / không ai"', pattern: '==some-== (có) · ==any-== (không / hỏi) · ==no-== (chẳng có ai)', note: 'Nhớ: đi sau luôn là "is / has" (coi như 1 người thôi)' },
     ],
     keywords: [
-      { group: 'Đếm được', tone: 'blue', items: [{ kw: 'many', hint: 'razors, combs, bottles' }] },
-      { group: 'Không đếm', tone: 'amber', items: [{ kw: 'much', hint: 'shampoo, water, money' }] },
-      { group: 'Cả hai', tone: 'green', items: [{ kw: 'a lot of', hint: 'dễ dùng nhất!' }, { kw: 'some / any', hint: '(+) / (-, ?)' }] },
-      { group: 'Bất định', tone: 'rose', items: [{ kw: 'no one / nothing', hint: 'đi với V khẳng định' }] },
+      { group: 'Đếm 1, 2, 3 được', tone: 'blue', items: [{ kw: 'many', hint: 'toothbrushes, combs' }] },
+      { group: 'Chất lỏng / không đếm', tone: 'amber', items: [{ kw: 'much', hint: 'shampoo, water, soap' }] },
+      { group: 'Dùng cho mọi câu', tone: 'green', items: [{ kw: 'a lot of', hint: 'rất nhiều (an toàn nhất!)' }] },
+      { group: 'Ai đó / không ai', tone: 'rose', items: [{ kw: 'no one is', hint: 'tự có nghĩa KHÔNG rồi' }] },
     ],
     trap: {
-      bad: 'No one ==aren’t== waiting. / There are ==much== razors.',
-      good: 'No one ==is== waiting. / There are ==many== razors.',
-      why: '"No one" tự mang nghĩa phủ định & chia số ít; razors đếm được → many!',
+      bad: 'No one ==aren’t== waiting. / There aren’t ==much== combs.',
+      good: 'No one ==is== waiting. / There aren’t ==many== combs.',
+      why: '"No one" đi với "is" (đừng thêm "not" lần nữa). Lược đếm được → dùng "many"!',
     },
     examples: [
-      { en: 'We don’t have ==much== shampoo left, and there aren’t ==many== toothbrushes.', vi: 'Chúng ta không còn nhiều dầu gội, và cũng không còn nhiều bàn chải.' },
-      { en: 'Is there ==anyone== available for a haircut at 3:00?', vi: 'Lúc 3 giờ có ai rảnh để cắt tóc không?' },
-      { en: '==No one is== waiting right now, so I can see you immediately.', vi: 'Hiện không có ai chờ nên mình làm cho bạn ngay được.' },
+      { en: 'We don’t have ==much== shampoo, and there aren’t ==many== toothbrushes.', vi: 'Tụi mình không còn nhiều dầu gội, cũng không còn nhiều bàn chải.' },
+      { en: 'Is there ==anyone== free for a haircut at 3:00?', vi: 'Lúc 3 giờ có ai rảnh để cắt tóc không?' },
+      { en: '==No one is== waiting right now.', vi: 'Bây giờ không có ai đang chờ cả.' },
     ],
   },
 
   6: {
-    hook: '<strong>used to</strong> = <em>"phiên bản ngày xưa của bạn"</em> (giờ hết rồi). Câu hỏi phủ định = <em>giật mình / muốn người kia gật đầu đồng ý</em>.',
+    hook: '<strong>used to</strong> = dịch thẳng là <em>“Hồi xưa từng...”</em> (còn giờ hết rồi!).<br><strong>Isn’t / Don’t ...?</strong> = câu hỏi kiểu <em>“Ủa, ngon quá phải không?”</em> (nói cho tự nhiên, muốn người kia gật đầu).',
+    situation: '💬 Cầm ly trà xanh kể chuyện: <em>“Hồi xưa ngày nào tui cũng nốc nước ngọt, giờ bỏ rồi!”</em> → <code>I used to drink soda</code>.',
     formulas: [
-      { label: 'Thói quen cũ (+)', pattern: 'S + ==used to== + ==V nguyên mẫu==', note: 'Ngày xưa từng làm, nay đã bỏ' },
-      { label: 'Phủ định / Hỏi', pattern: '==didn’t use to== + V  |  ==Did== S ==use to== + V?', note: 'Đã có "did" rồi → bỏ chữ "d"!' },
-      { label: 'Câu hỏi Yes/No phủ định', pattern: '==Isn’t / Aren’t / Don’t== + S ...?', note: 'Diễn tả ngạc nhiên hoặc rủ đồng tình' },
+      { label: 'Kể thói quen hồi xưa', pattern: '==used to== + hành động gốc', note: 'Nghĩa là: trước đây hay làm, bây giờ không còn' },
+      { label: 'Hồi xưa KHÔNG / Hỏi có từng?', pattern: '==didn’t use to== + V · ==Did== you ==use to== + V?', note: 'Thấy có "did / didn’t" thì bỏ chữ "d" ở cuối "used"!' },
+      { label: 'Hỏi xác nhận / ngạc nhiên', pattern: '==Isn’t== this pho good? / ==Don’t== you like it?', note: 'Nghĩa là: "Chẳng phải... sao?"' },
     ],
     keywords: [
-      { group: 'Quá khứ từng', tone: 'blue', items: [{ kw: 'used to', hint: 'câu khẳng định (+)' }, { kw: 'use to', hint: 'sau did / didn’t' }] },
-      { group: 'Ngạc nhiên / Xác nhận', tone: 'green', items: [{ kw: 'Isn’t...?', hint: 'Chẳng phải... sao?' }, { kw: 'Don’t you...?', hint: 'Bạn không... à?' }] },
+      { group: 'Có chữ "d"', tone: 'blue', items: [{ kw: 'used to', hint: 'chỉ dùng khi kể bình thường' }] },
+      { group: 'Bỏ chữ "d"', tone: 'amber', items: [{ kw: 'didn’t use to', hint: 'vì đã có didn’t' }, { kw: 'Did ... use to', hint: 'vì đã có Did' }] },
+      { group: 'Hỏi ngạc nhiên', tone: 'green', items: [{ kw: 'Isn’t / Don’t...?', hint: 'Phải không? / Ủa không à?' }] },
     ],
     trap: {
       bad: 'She didn’t ==used to== eat vegetables.',
       good: 'She didn’t ==use to== eat vegetables.',
-      why: 'Có trợ động từ "didn’t" rồi thì "used" trả về nguyên mẫu "use"!',
+      why: 'Trong câu đã có "didn’t" thì chữ "used" phải cởi bỏ chữ "d" → "use to".',
     },
     examples: [
-      { en: 'I ==used to== drink soda every day, but now I drink green tea.', vi: 'Ngày xưa mình hay uống nước ngọt mỗi ngày, nhưng giờ mình uống trà xanh.' },
-      { en: 'She ==didn’t use to== eat vegetables when she was a child.', vi: 'Hồi nhỏ cô ấy chẳng bao giờ ăn rau.' },
-      { en: '==Isn’t== this pho delicious? — Yes, it is!', vi: 'Món phở này ngon quá phải không? — Đúng rồi!' },
+      { en: 'I ==used to== drink soda every day, but now I drink green tea.', vi: 'Hồi xưa ngày nào mình cũng uống nước ngọt, nhưng giờ chuyển qua trà xanh rồi.' },
+      { en: 'She ==didn’t use to== eat vegetables when she was a child.', vi: 'Hồi nhỏ cô ấy từng không chịu ăn rau.' },
+      { en: '==Isn’t== this pho delicious? — Yes, it is!', vi: 'Tô phở này ngon quá đúng không? — Đúng rồi!' },
     ],
   },
 
   7: {
-    hook: '<strong>Cảm xúc & thói quen</strong> (<code>enjoy, avoid</code>) + <strong>ngay sau giới từ</strong> (<code>in, of, about</code>) → chọn <code>V-ing</code>. <strong>Dự định tương lai</strong> (<code>decide, hope, plan</code>) → chọn <code>to-V</code>.',
+    hook: 'Cần nhớ 2 kiểu ghép động từ:<br>• <strong>Thích / Né / Sau giới từ (in, of, about)</strong> → thêm <code>-ing</code>.<br>• <strong>Quyết định / Hy vọng / Tính làm</strong> (hướng tới tương lai) → thêm <code>to</code>.',
+    situation: '💬 Nhìn chữ đứng ngay trước chỗ trống: thấy <code>enjoy</code> hay <code>about / in / of</code> → tự động điền <code>V-ing</code> liền tay!',
     formulas: [
-      { label: 'Nhóm + V-ing', pattern: 'enjoy / avoid / suggest / feel like + ==V-ing==', note: 'Thưởng thức · né tránh · gợi ý' },
-      { label: 'Nhóm + to-V', pattern: 'decide / hope / plan / expect + ==to-V==', note: 'Quyết định · hy vọng · lên kế hoạch' },
-      { label: 'Luật vàng giới từ', pattern: 'in / on / of / about / at + ==V-ing==', note: 'Cứ thấy giới từ → chốt V-ing ngay!' },
+      { label: 'Đi với đuôi -ing', pattern: 'enjoy / avoid / suggest / feel like + ==V-ing==', note: 'Thích · né · gợi ý · đang thèm làm' },
+      { label: 'Đi với "to"', pattern: 'decide / hope / plan / expect + ==to V==', note: 'Những việc sắp tính làm sắp tới' },
+      { label: 'Mẹo ăn điểm tuyệt đối', pattern: 'in / on / of / about / at + ==V-ing==', note: '100% cứ sau mấy từ ngắn này là dùng V-ing!' },
     ],
     keywords: [
-      { group: 'Luôn + V-ing', tone: 'green', items: [{ kw: 'enjoy', hint: 'thích' }, { kw: 'avoid', hint: 'tránh' }, { kw: 'suggest', hint: 'gợi ý' }, { kw: 'feel like', hint: 'muốn làm' }] },
-      { group: 'Luôn + to-V', tone: 'blue', items: [{ kw: 'decide', hint: 'quyết định' }, { kw: 'hope', hint: 'hy vọng' }, { kw: 'plan', hint: 'dự định' }, { kw: 'expect', hint: 'mong đợi' }] },
-      { group: 'Giới từ + V-ing', tone: 'amber', items: [{ kw: 'interested in', hint: '+ V-ing' }, { kw: 'tired of', hint: '+ V-ing' }, { kw: 'excited about', hint: '+ V-ing' }] },
+      { group: 'Cứ thấy là + V-ing', tone: 'green', items: [{ kw: 'enjoy', hint: 'thích' }, { kw: 'avoid', hint: 'tránh' }, { kw: 'suggest', hint: 'gợi ý' }, { kw: 'feel like', hint: 'muốn' }] },
+      { group: 'Cứ thấy là + to V', tone: 'blue', items: [{ kw: 'decide', hint: 'quyết định' }, { kw: 'hope', hint: 'hy vọng' }, { kw: 'plan', hint: 'dự định' }, { kw: 'expect', hint: 'mong chờ' }] },
+      { group: 'Sau giới từ → V-ing', tone: 'amber', items: [{ kw: 'interested in', hint: 'thích' }, { kw: 'tired of', hint: 'chán' }, { kw: 'excited about', hint: 'hào hứng' }] },
     ],
     trap: {
       bad: 'I am excited about ==to start== / She avoids ==to argue==.',
       good: 'I am excited about ==starting== / She avoids ==arguing==.',
-      why: 'Sau giới từ (about) và sau "avoid" luôn phải là V-ing!',
+      why: 'Có "about" (giới từ) hoặc "avoid" → bắt buộc thêm đuôi "-ing"!',
     },
     examples: [
-      { en: 'She ==enjoys meeting== outgoing people and ==avoids arguing==.', vi: 'Cô ấy thích gặp người hướng ngoại và tránh tranh cãi.' },
-      { en: 'He ==decided to join== a public speaking club.', vi: 'Anh ấy quyết định tham gia câu lạc bộ thuyết trình.' },
-      { en: 'I am ==excited about starting== my new English course.', vi: 'Mình rất hào hứng khi bắt đầu khóa tiếng Anh mới.' },
+      { en: 'She ==enjoys meeting== new people and ==avoids arguing==.', vi: 'Cô ấy thích gặp người mới và tránh cãi vã.' },
+      { en: 'He ==decided to join== a speaking club.', vi: 'Anh ấy quyết định tham gia câu lạc bộ nói tiếng Anh.' },
+      { en: 'I am ==excited about starting== my new course.', vi: 'Mình hào hứng lắm khi sắp bắt đầu khóa học mới.' },
     ],
   },
 
   8: {
-    hook: 'Bị động là khi bạn <strong>kéo tác phẩm / đồ vật lên ghế chính</strong> — còn người làm ra thì lùi ra sau chữ <code>by</code> (hoặc lược bỏ luôn).',
+    hook: 'Thay vì nói “Ông A vẽ bức tranh”, ta đổi ngược lại: <strong>“Bức tranh ĐƯỢC vẽ bởi ông A”</strong>.<br>Muốn có chữ <em>“được / bị”</em> → chỉ cần nhớ: <code>be + V3</code>.',
+    situation: '💬 Đi bảo tàng xem tranh Mona Lisa: chẳng ai quan tâm Leonardo trước, mắt mình nhìn <strong>bức tranh trước</strong> → <em>“Bức tranh này ĐƯỢC vẽ năm nào?”</em>',
     formulas: [
-      { label: 'Bị động Hiện tại', pattern: 'S + ==is / are== + ==V3/ed==', note: 'Sự thật, sản phẩm, phong tục (hiện tại)' },
-      { label: 'Bị động Quá khứ', pattern: 'S + ==was / were== + ==V3/ed== (+ ==by== người làm)', note: 'Tác phẩm đã được vẽ/xây trong quá khứ' },
+      { label: 'Chuyện bây giờ ("được làm bằng...")', pattern: 'Vật + ==is / are== + ==V3/ed==', note: '1 cái → is · nhiều cái → are' },
+      { label: 'Chuyện hồi xưa ("được vẽ / được xây")', pattern: 'Vật + ==was / were== + ==V3/ed== (+ ==by== ai)', note: '1 cái → was · nhiều cái → were' },
     ],
     keywords: [
-      { group: 'Trợ động từ be', tone: 'blue', items: [{ kw: 'is / are', hint: 'hiện tại' }, { kw: 'was / were', hint: 'quá khứ' }] },
-      { group: 'Dấu hiệu bị động', tone: 'green', items: [{ kw: 'V3/ed', hint: 'bắt buộc!' }, { kw: 'by + tác nhân', hint: 'bởi ai' }, { kw: 'made of', hint: 'làm bằng' }] },
+      { group: 'Hiện tại (sự thật)', tone: 'blue', items: [{ kw: 'is / are', hint: 'được (hiện tại)' }, { kw: 'made of', hint: 'làm bằng gì' }] },
+      { group: 'Quá khứ (lịch sử)', tone: 'green', items: [{ kw: 'was / were', hint: 'được (hồi xưa)' }, { kw: 'by ...', hint: 'bởi ai' }] },
     ],
     trap: {
       bad: 'The Mona Lisa ==painted== by Leonardo da Vinci.',
       good: 'The Mona Lisa ==was painted== by Leonardo da Vinci.',
-      why: 'Tranh không tự vẽ được! Phải có "be" (was) trước V3/ed.',
+      why: 'Bức tranh đâu có tay để tự vẽ! Thiếu chữ "was" là sai nghĩa hoàn toàn.',
     },
     examples: [
-      { en: 'The Mona Lisa ==was painted by== Leonardo da Vinci in the 16th century.', vi: 'Bức Mona Lisa được Leonardo da Vinci vẽ vào thế kỷ 16.' },
-      { en: 'These traditional bowls ==are made of== ceramic in Bat Trang village.', vi: 'Những chiếc bát truyền thống này được làm bằng gốm ở làng Bát Tràng.' },
-      { en: 'When ==was== this museum ==built==?', vi: 'Bảo tàng này được xây khi nào?' },
+      { en: 'The Mona Lisa ==was painted by== Leonardo da Vinci.', vi: 'Bức Mona Lisa được vẽ bởi Leonardo da Vinci.' },
+      { en: 'These bowls ==are made of== ceramic.', vi: 'Mấy cái chén này được làm bằng gốm.' },
+      { en: 'When ==was== this museum ==built==?', vi: 'Bảo tàng này được xây khi nào vậy?' },
     ],
   },
 
   9: {
-    hook: 'Tự hỏi <strong>"Để làm gì?"</strong> → ghép ngay <code>to + V</code>. Muốn đặt 2 món lên <strong>cái cân so sánh</strong> → kẹp tính từ vào giữa <code>as ... as</code>.',
+    hook: 'Thấy chữ tiếng Việt <strong>“ĐỂ làm gì”</strong> → dùng <code>to + V</code> (đừng dùng <code>for</code>!).<br>Còn muốn nói <strong>“ngang bằng / không bằng”</strong> → kẹp tính từ vào giữa <code>as ... as</code>.',
+    situation: '💬 Bạn chỉ bạn dùng app: <em>“Tui dùng app này <strong>ĐỂ luyện</strong> tiếng Anh”</em> → <code>to practice English</code>. Khoe laptop: <em>“Nó nhanh <strong>NGANG HỆT</strong> máy bàn!”</em> → <code>just as fast as</code>.',
     formulas: [
-      { label: 'Chỉ mục đích ("để...")', pattern: 'Hành động + ==to + V== (in order to)', note: 'KHÔNG dùng "for + V"!' },
-      { label: 'So sánh ngang bằng', pattern: '(==just / almost==) ==as== + adj/adv + ==as==', note: 'Bằng hệt / suýt bằng' },
-      { label: 'So sánh không bằng', pattern: '==not (quite / nearly) as== + adj/adv + ==as==', note: 'Không bằng / kém xa' },
+      { label: 'Nói "Để làm gì"', pattern: 'hành động + ==to + V gốc==', note: 'Ví dụ: to learn, to save money, to back up files' },
+      { label: 'So sánh "Bằng / Không bằng"', pattern: '(độ lệch) ==as== + từ miêu tả + ==as==', note: 'Từ miêu tả giữ nguyên (fast, good — không thêm -er!)' },
     ],
     keywords: [
-      { group: 'Mục đích', tone: 'green', items: [{ kw: 'to + V', hint: 'để làm gì' }, { kw: 'in order to', hint: 'trang trọng hơn' }] },
-      { group: 'Độ lệch so sánh', tone: 'blue', items: [{ kw: 'just as ... as', hint: 'ngang hệt 100%' }, { kw: 'almost as ... as', hint: 'gần bằng ~90%' }, { kw: 'not nearly as ... as', hint: 'kém xa!' }] },
+      { group: 'Nói mục đích', tone: 'green', items: [{ kw: 'to + V', hint: 'để làm gì' }, { kw: 'in order to', hint: 'cũng nghĩa là để' }] },
+      { group: 'Đo độ giống nhau', tone: 'blue', items: [{ kw: 'just as ... as', hint: 'bằng hệt 100%' }, { kw: 'almost as ... as', hint: 'suýt bằng ~90%' }, { kw: 'not nearly as ... as', hint: 'kém xa!' }] },
     ],
     trap: {
       bad: 'I use apps ==for practice== English.',
       good: 'I use apps ==to practice== English.',
-      why: 'Chỉ mục đích bằng động từ dùng "to + V", không dùng "for + V"!',
+      why: 'Người Việt hay dịch "for" = "để" — nhưng đứng trước hành động (practice) phải là "to"!',
     },
     examples: [
-      { en: 'Click the cloud icon ==to back up== your files.', vi: 'Nhấn biểu tượng đám mây để sao lưu tệp của bạn.' },
-      { en: 'This lightweight laptop is ==just as fast as== my desktop computer.', vi: 'Chiếc laptop nhẹ này nhanh ngang hệt máy tính để bàn của mình.' },
-      { en: 'My old phone is ==not nearly as reliable as== the new model.', vi: 'Điện thoại cũ của mình không hề bền bằng mẫu mới.' },
+      { en: 'Click the cloud icon ==to back up== your files.', vi: 'Bấm biểu tượng đám mây để sao lưu tệp.' },
+      { en: 'This laptop is ==just as fast as== my desktop.', vi: 'Laptop này chạy nhanh ngang hệt máy tính bàn.' },
+      { en: 'My old phone is ==not nearly as good as== the new one.', vi: 'Điện thoại cũ không hề tốt bằng cái mới.' },
     ],
   },
 
   10: {
-    hook: '<strong>Mơ mộng / giả sử chuyện không có thật lúc này</strong> ("Nếu mình nhặt được ví...") → lùi thì thành <code>V2 / were</code> + <code>would + V</code>.',
+    hook: '<strong>If loại 2</strong> = ngồi <em>“giả sử / mơ mộng”</em> chuyện <strong>chưa có thật lúc này</strong> (<em>“Nếu tui nhặt được cục tiền...”</em>) → vế If dùng <code>V2 / were</code>, vế sau dùng <code>would + V</code>.<br>Còn <strong>mine / yours / hers</strong> = tự đứng 1 mình, KHÔNG kèm đồ vật phía sau!',
+    situation: '💬 Nhìn thấy người rơi ví trên đường: <em>“Nếu là bạn, tui sẽ trả lại ngay!”</em> → <code>If I were you, I would return it!</code>',
     formulas: [
-      { label: 'Điều kiện loại 2 (giả định)', pattern: '==If== + S + ==V2 / were==, S + ==would / could== + V', note: 'Dùng "were" cho cả I / he / she khi giả định!' },
-      { label: 'Đại từ sở hữu (đứng 1 mình)', pattern: '==mine / yours / his / hers / ours / theirs==', note: 'Thay thế cho "my phone", KHÔNG thêm danh từ phía sau!' },
+      { label: 'Câu giả sử không có thật', pattern: '==If== + S + ==V2 / were==, S + ==would== + V gốc', note: 'Thói quen người bản xứ: nói "If I were you" (không dùng was)' },
+      { label: 'Từ chỉ "Của mình / Của cô ấy"', pattern: '==mine / yours / his / hers / ours / theirs==', note: 'Bằng nghĩa "my + đồ vật", nên ĐỪNG viết thêm tên đồ vật nữa!' },
     ],
     keywords: [
-      { group: 'Câu giả định', tone: 'blue', items: [{ kw: 'If I were you', hint: 'Nếu tôi là bạn' }, { kw: 'would + V', hint: 'sẽ (giả tưởng)' }, { kw: 'could + V', hint: 'có thể' }] },
-      { group: 'Sở hữu độc lập', tone: 'green', items: [{ kw: 'Whose...?', hint: 'Của ai?' }, { kw: 'mine / hers / theirs', hint: 'không + danh từ' }] },
+      { group: 'Giả sử / Tưởng tượng', tone: 'blue', items: [{ kw: 'If I were you', hint: 'Nếu mình là bạn' }, { kw: 'would + V', hint: 'sẽ (tưởng tượng)' }, { kw: 'could + V', hint: 'có thể sẽ' }] },
+      { group: 'Sở hữu đứng một mình', tone: 'green', items: [{ kw: 'mine', hint: 'của mình' }, { kw: 'hers / his', hint: 'của cô/anh ấy' }, { kw: 'theirs', hint: 'của họ' }] },
     ],
     trap: {
       bad: 'This is ==hers phone==. / If I ==will find== a wallet...',
       good: 'This phone is ==hers==. / If I ==found== a wallet...',
-      why: 'Đại từ sở hữu đứng một mình; vế If loại 2 luôn lùi về V2/were!',
+      why: 'Đừng gắn tên đồ vật sau "hers"! Và câu tưởng tượng dùng V2 (found), không dùng will.',
     },
     examples: [
       { en: 'What ==would== you do ==if== a cashier ==gave== you too much change?', vi: 'Bạn sẽ làm gì nếu thu ngân thối dư quá nhiều tiền?' },
-      { en: '==If I were== you, I ==would tell== the manager immediately.', vi: 'Nếu mình là bạn, mình sẽ báo ngay cho quản lý.' },
-      { en: '==Whose== phone is this? — I think it is ==hers==, not ==mine==.', vi: 'Điện thoại này của ai? — Mình nghĩ là của cô ấy, không phải của mình.' },
+      { en: '==If I were== you, I ==would tell== the manager.', vi: 'Nếu mình là bạn, mình sẽ nói với quản lý.' },
+      { en: 'Whose phone is this? — It is ==hers==, not ==mine==.', vi: 'Điện thoại này của ai? — Của cô ấy đó, không phải của mình đâu.' },
     ],
   },
 };

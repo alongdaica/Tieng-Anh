@@ -1,5 +1,5 @@
-import { TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=26';
-import { showToast, speakEnglish } from './audio.js?v=26';
+import { TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=27';
+import { showToast, speakEnglish } from './audio.js?v=27';
 
 /* ==========================================================================
  * Glow Cloud – Vanilla JS/SVG port preserving exact geometry, filters,

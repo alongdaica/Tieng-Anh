@@ -1924,7 +1924,7 @@ kbd {
     radial-gradient(60% 50% at 15% 15%, rgba(16, 185, 129, 0.22), transparent 60%),
     radial-gradient(55% 45% at 88% 20%, rgba(27, 110, 243, 0.22), transparent 62%),
     radial-gradient(50% 45% at 75% 88%, rgba(14, 165, 233, 0.16), transparent 60%),
-    url('./assets/bg-light.png?v=26');
+    url('./assets/bg-light.png?v=27');
   opacity: 1;
 }
 
@@ -1933,7 +1933,7 @@ kbd {
     radial-gradient(55% 48% at 18% 12%, rgba(16, 185, 129, 0.26), transparent 60%),
     radial-gradient(55% 45% at 86% 22%, rgba(56, 139, 255, 0.28), transparent 62%),
     radial-gradient(50% 45% at 70% 90%, rgba(6, 182, 212, 0.18), transparent 60%),
-    url('./assets/bg-dark.jpg?v=26');
+    url('./assets/bg-dark.jpg?v=27');
   opacity: 0;
 }
 
@@ -2900,6 +2900,35 @@ kbd {
 }
 
 [data-theme='dark'] .gf-hook-text code {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Real-life Mini Situation */
+.gf-situation {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--foreground-secondary);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px dashed rgba(16, 185, 129, 0.36);
+}
+
+.gf-situation code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .gf-situation {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.36);
+}
+
+[data-theme='dark'] .gf-situation code {
   background: rgba(255, 255, 255, 0.1);
 }
 
