@@ -1,12 +1,12 @@
-import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=27';
-import { GRAMMAR_BANK } from './data/grammar-bank.js?v=27';
-import { GRAMMAR_FOCUS_GUIDES } from './data/grammar-focus-guides.js?v=27';
-import { LISTENING_BANK } from './data/listening-bank.js?v=27';
-import { SPEAKING_BANK } from './data/speaking-bank.js?v=27';
-import { READING_BANK } from './data/reading-bank.js?v=27';
-import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=27';
-import { createListeningPlayer, formatTime } from './listening-player.js?v=27';
-import { initDictBot } from './dict-bot.js?v=27';
+import { STUDY_PLAN_WEEKS, TOP_NOTCH_2_UNITS } from './data/topnotch2.js?v=28';
+import { GRAMMAR_BANK } from './data/grammar-bank.js?v=28';
+import { GRAMMAR_FOCUS_GUIDES } from './data/grammar-focus-guides.js?v=28';
+import { LISTENING_BANK, LISTENING_SETS } from './data/listening-bank.js?v=28';
+import { SPEAKING_BANK } from './data/speaking-bank.js?v=28';
+import { READING_BANK } from './data/reading-bank.js?v=28';
+import { createVoiceRecorder, getEnglishVoices, getPreferredVoiceURI, onPlaybackChange, setPreferredVoice, showToast, speakEnglish, stopSpeaking } from './audio.js?v=28';
+import { createListeningPlayer, formatTime } from './listening-player.js?v=28';
+import { initDictBot } from './dict-bot.js?v=28';
 
 const STORAGE_KEY = 'topnotch2_4skills_v1';
 
@@ -31,6 +31,8 @@ const state = {
   skillProgress: saved?.skillProgress ?? {},
   grammarAnswers: saved?.grammarAnswers ?? {},
   grammarBatch: 0, // 0..4 => batches of 10, -1 => all 50
+  listeningIndex: 0, // 0..4 => 5 passages per unit
+  listeningSetDone: saved?.listeningSetDone ?? {},
   writingDrafts: saved?.writingDrafts ?? {},
   fcIndex: 0,
   dictIndex: 0,
@@ -47,6 +49,7 @@ function saveState() {
         masteredWords: [...state.masteredWords],
         skillProgress: state.skillProgress,
         grammarAnswers: state.grammarAnswers,
+        listeningSetDone: state.listeningSetDone,
         writingDrafts: state.writingDrafts,
       })
     );
@@ -123,6 +126,8 @@ const els = {
   grammarResetBtn: document.getElementById('grammar-reset-btn'),
   grammarQuiz: document.getElementById('grammar-quiz'),
   // Listening
+  listenSetTabs: document.getElementById('listen-set-tabs'),
+  listenSetProgress: document.getElementById('listen-set-progress'),
   listenDurationBadge: document.getElementById('listen-duration-badge'),
   listenDialogueTitle: document.getElementById('listen-dialogue-title'),
   listenDoneBadge: document.getElementById('listen-done-badge'),
@@ -288,6 +293,7 @@ function selectUnit(unitId) {
   state.fcIndex = 0;
   state.dictIndex = 0;
   state.grammarBatch = 0;
+  state.listeningIndex = 0;
   saveState();
   renderHeaderAndUnits();
   renderActiveView();
@@ -623,14 +629,54 @@ function renderVocabAndGrammar() {
   renderGrammarQuiz(unit);
 }
 
-// 2. LISTENING (Long 2-3 min passage + Fill-in-the-Blank)
+// 2. LISTENING (5 Long passages per Unit + Fill-in-the-Blank)
+function getListeningSet(unit) {
+  return LISTENING_SETS[unit.id] || [
+    LISTENING_BANK[unit.id] || {
+      title: unit.listening.title,
+      duration: '~2 phút',
+      script: unit.listening.script,
+      blanks: [],
+    },
+  ];
+}
+
 function getListeningData(unit) {
-  return LISTENING_BANK[unit.id] || {
-    title: unit.listening.title,
-    duration: '~2 phút',
-    script: unit.listening.script,
-    blanks: [],
-  };
+  const set = getListeningSet(unit);
+  const idx = Math.max(0, Math.min(state.listeningIndex, set.length - 1));
+  return set[idx];
+}
+
+function renderListeningSetTabs(unit) {
+  if (!els.listenSetTabs) return;
+  const set = getListeningSet(unit);
+  const doneMap = state.listeningSetDone[unit.id] || {};
+  let doneCount = 0;
+  els.listenSetTabs.innerHTML = '';
+
+  set.forEach((item, idx) => {
+    const isDone = Boolean(doneMap[idx]);
+    if (isDone) doneCount += 1;
+    const active = idx === state.listeningIndex;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `batch-btn${active ? ' active' : ''}${isDone ? ' is-done' : ''}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(active));
+    btn.title = item.title;
+    btn.textContent = `${isDone ? '✓ ' : ''}Bài ${idx + 1}`;
+    btn.addEventListener('click', () => {
+      if (state.listeningIndex === idx) return;
+      stopAllAudio();
+      state.listeningIndex = idx;
+      renderListening();
+    });
+    els.listenSetTabs.appendChild(btn);
+  });
+
+  if (els.listenSetProgress) {
+    els.listenSetProgress.textContent = `Đã xong: ${doneCount}/${set.length}`;
+  }
 }
 
 let isSeeking = false;
@@ -694,6 +740,7 @@ function renderListening() {
   const data = getListeningData(unit);
   const done = getUnitProgress(unit.id).listening;
 
+  renderListeningSetTabs(unit);
   listeningPlayer.load(data.script, data.blanks);
   renderListeningSegments();
 
@@ -1268,18 +1315,26 @@ els.listenBlanksForm.addEventListener('submit', (e) => {
   });
 
   const total = data.blanks.length;
+  const markSetDone = () => {
+    if (!state.listeningSetDone[unit.id]) state.listeningSetDone[unit.id] = {};
+    state.listeningSetDone[unit.id][state.listeningIndex] = true;
+    saveState();
+    renderListeningSetTabs(unit);
+  };
   if (correctCount === total) {
+    markSetDone();
     markSkillDone(unit.id, 'listening', 25);
     els.listenDoneBadge.textContent = '✓ Đã hoàn thành';
     els.listenDoneBadge.className = 'badge badge-success';
     els.listenBlanksFeedback.className = 'feedback-box correct';
-    els.listenBlanksFeedback.textContent = `Xuất sắc! Bạn điền đúng ${correctCount}/${total} từ (+25 XP).`;
+    els.listenBlanksFeedback.textContent = `Xuất sắc! Bài ${state.listeningIndex + 1}: đúng ${correctCount}/${total} từ (+25 XP).`;
   } else if (correctCount >= Math.ceil(total * 0.6)) {
+    markSetDone();
     markSkillDone(unit.id, 'listening', 20);
     els.listenDoneBadge.textContent = '✓ Đã hoàn thành';
     els.listenDoneBadge.className = 'badge badge-success';
     els.listenBlanksFeedback.className = 'feedback-box info';
-    els.listenBlanksFeedback.textContent = `Khá tốt! Đúng ${correctCount}/${total} từ. Xem đáp án gợi ý ở từng dòng và nghe lại đoạn chưa rõ nhé.`;
+    els.listenBlanksFeedback.textContent = `Khá tốt! Bài ${state.listeningIndex + 1}: đúng ${correctCount}/${total} từ. Xem đáp án gợi ý ở từng dòng và nghe lại đoạn chưa rõ nhé.`;
   } else {
     els.listenBlanksFeedback.className = 'feedback-box wrong';
     els.listenBlanksFeedback.textContent = `Bạn đúng ${correctCount}/${total} từ. Thử bấm "Hiện gợi ý" hoặc nghe chậm 0.78x rồi điền lại nhé!`;
